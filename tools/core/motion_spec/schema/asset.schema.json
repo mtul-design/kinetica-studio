@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-motion-studio.local/schemas/asset.schema.json",
+  "title": "MotionSpec Asset v1",
+  "description": "Asset descriptor used by generative asset providers and project manifests. Assets live inside the project (`assets/`) or the shared library (`assets/`).",
+  "type": "object",
+  "required": ["id", "kind", "path"],
+  "properties": {
+    "id": { "type": "string" },
+    "kind": { "enum": ["image", "video", "svg", "audio", "texture", "model3d", "font"] },
+    "path": { "type": "string" },
+    "provider": { "type": "string", "description": "e.g. local-procedural, openai-compatible, configured provider id" },
+    "prompt": { "type": "string" },
+    "seed": { "type": "integer" },
+    "license": { "type": "string" },
+    "meta": { "type": "object" }
+  },
+  "additionalProperties": true
+}

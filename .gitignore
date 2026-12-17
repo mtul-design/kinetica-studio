@@ -1,0 +1,15 @@
+# Root layout: only tools/ sources are versioned; projects/ stays local.
+/*
+!.gitignore
+!/tools/
+!/tools/**
+
+# Bundled Node, dependencies and caches inside tools/ stay local
+/tools/node/
+/tools/node_modules/
+/tools/cache/
+/tools/temp/
+/tools/.remotion/
+/tools/.env
+/tools/**/__pycache__/
+/tools/**/*.pyc

@@ -1,0 +1,84 @@
+# Kinetica Studio — инструкции для агентов
+
+**Kinetica Studio** живёт в `tools/` рабочего пространства. Корневая папка состоит только из двух каталогов: `projects/` (локальные проекты, не коммитятся) и `tools/` (вся студия; в GitHub попадают только исходники `tools/`). В корне допустимы лишь служебные `.git` и `.gitignore` — не создавайте там `cache/`, `temp/`, `node_modules/`, `public/`, `scripts/` и md-файлы.
+
+Два взаимодополняющих маршрута производства:
+
+| Маршрут | Когда | Основа |
+|---|---|---|
+| **A. Remotion 2D (уровни 1–2)** | 2D-инфографика, продуктовые ролики в стиле Apple, кинетическая типографика, UI, данные | `projects/<имя>/project.json`, `Video.tsx`, `scenes/Scene*.tsx`, `CONTRACT.md`, `SCENARIO.md` |
+| **B. Unified Studio (3D / смешанные / длинные)** | Всё, где нужен Blender, несколько движков в одном ролике, длительность >15 с в смешанном пайплайне, произвольные разрешения/fps, звуковая дорожка через FFmpeg | `projects/<имя>/manifest.json` (MotionSpec v1), `tools/scripts/kinetica.mjs` |
+
+**Глобального лимита 15 секунд нет.** 15 с / 900 кадров при 60 fps — только значения по умолчанию шаблона Remotion. Любая длительность задаётся `new-project.mjs --duration=<сек>` или `durationFrames`/`durationSeconds` в `manifest.json`. Не отказывай пользователю в 30 с, 5 мин, 30 мин, 3D, стекле, частицах, физике, смешанных сценах — это поддержано.
+
+## Перед любой работой
+
+1. Сверься с памятью: `~/.config/opencode/AGENTS_MEMORY.md` и `tools/projAGENTS_MEMORY.md`.
+2. Загрузи навык-оркестратор `video-orchestrator` (`tools/.opencode/skills/video-orchestrator/SKILL.md`): короткий промт → `SCENARIO.md` и маршрут.
+3. Загрузи навык вкуса `art-direction` (`tools/.opencode/skills/art-direction/SKILL.md`): до кода — `brief.md`, `STYLE.md`, `SHOTS.md` (референсы, два контрольных кадра, что остаётся неподвижным, рискованная сцена, 2–3 варианта ключевого движения); до полного рендера — look-dev превью и `REVIEW.md` по рубрике `visual-critic` (нет оценок 1, взвешенный балл ≥ 3.5). Для направления/3D/камеры/движения подключай `art-director`, `3d-artist`, `cinematographer`, `motion-designer`. Без этого не запускай полный рендер.
+4. Выбери и прочитай профильный навык:
+   - 2D-ролик уровней 1–2 (горизонт 1920x1080 без звука / вертикаль 1080x1920 со звуком): `tools/.opencode/skills/motion-levels-1-2/SKILL.md` целиком.
+   - 3D/Blender, длинный или смешанный ролик: `tools/.opencode/skills/unified-studio/SKILL.md` + `tools/.opencode/skills/blender-motion/SKILL.md`; для 2D-сцен внутри него — правила движения из `motion-levels-1-2`/`motion-design`.
+   - Если в ролике есть звук/музыка (вертикаль, смешанный проект или звук прямо задан брифом): `tools/.opencode/skills/motion-sound-system/SKILL.md` (единая звуковая система: ДНК, палитра, арка, аудит когезии) → `tools/.opencode/skills/soundexpert/SKILL.md` (споттинг, слои, синхронизация, LUFS).
+5. Проверь окружение: `tools\node\node.exe tools\scripts\kinetica.mjs doctor`.
+6. При правке существующего проекта — сначала прочитай его `SCENARIO.md`, `CONTRACT.md`, `STYLE.md`, `SHOTS.md`, `REVIEW.md`, `manifest.json`/`project.json`. Правки формулируй по формуле «где → что видно → что изменить → что сохранить → как проверить».
+
+## Команды (из корня рабочего пространства; Node в PATH не прописан)
+
+```powershell
+tools\node\node.exe tools\scripts\kinetica.mjs doctor
+tools\node\node.exe tools\scripts\new-project.mjs <имя> [--vertical] [--duration=15] [--fps=60]
+tools\node\node.exe tools\scripts\kinetica.mjs plan <имя> --brief="..." [--duration=30] [--fps=30] [--write]
+tools\node\node.exe tools\scripts\kinetica.mjs render <имя> [--scene=id,id] [--force] [--scene-force=id] [--max-attempts=N] [--detach]
+tools\node\node.exe tools\scripts\kinetica.mjs status <имя> [--job=id] [--watch] [--json]
+tools\node\node.exe tools\scripts\kinetica.mjs qa <имя> [--video=path.mp4]
+tools\node\node.exe tools\scripts\kinetica.mjs preview <имя> [--scene=id] [--frames=0,45,90] [--scale=50] [--samples=8] [--engine=workbench|eevee|cycles]
+tools\node\node.exe tools\scripts\kinetica.mjs asset --prompt="..." --out=assets/generated/x.png [--width=1280 --height=720 --seed=7]
+tools\node\node.exe tools\scripts\kinetica.mjs engines
+tools\node\node.exe tools\scripts\studio.mjs <имя> [--port=3100] [--no-open]
+tools\node\node.exe tools\scripts\qa-stills.mjs <Комп> <кадры> --entry=projects/<имя>/index.tsx
+tools\node\node.exe tools\scripts\lint-project.mjs <имя>
+tools\node\node.exe tools\node_modules\typescript\bin\tsc --noEmit -p tools\tsconfig.json
+tools\node\node.exe tools\node_modules\typescript\bin\tsc --noEmit -p projects/<имя>/tsconfig.json
+tools\node\node.exe --test tools\tests\
+```
+
+Прямой Remotion CLI запускается из `tools/` (там `remotion.config.ts` и `node_modules`): `..\tools\node\node.exe node_modules\@remotion\cli\remotion-cli.js render ..\projects\<имя>\index.tsx <Комп> ..\projects\<имя>\out\<имя>.mp4 --gl=angle`.
+
+Зависимости проектов находятся через локальный Junction `projects/node_modules` → `tools/node_modules`. Если его нет: `cmd /c mklink /J projects\node_modules tools\node_modules`.
+
+## Правила движков
+
+- **Remotion** — только программируемая 2D/UI-графика (React/TSX): текст, фигуры, переходы, данные, интерфейсы. Никаких `setTimeout`, CSS-анимаций, `transition`, `Math.random()`; всё от `useCurrentFrame()`, `interpolate()` с `extrapolateLeft/Right: 'clamp'` и `easing`. `<Audio>` в горизонтали запрещён (уровни 1–2); в смешанном `manifest.json` звук подмешивает FFmpeg. `staticFile(...)` ищется в `projects/<имя>/public/`, затем в `tools/public/`.
+- **Blender** — только через Python API и headless `-b` (скрипты в `projects/<имя>/source/blender/*.py` на базе `tools/engines/blender/templates/scene_base.py`). Адаптер сам генерирует `.blend` и рендерит чанки PNG → H.264 через FFmpeg. Не запускай GUI-операции, не полагайся на ручные правки в интерфейсе.
+- **FFmpeg** — только общий медиа-слой (склейка, кодирование, звук, извлечение кадров), не «творческий движок» вместо Remotion/Blender.
+- **After Effects, DaVinci Resolve/Fusion, Rive** не установлены — не создавай фиктивных адаптеров и не заявляй их поддержку. Если просят — объясни ограничение и предложи рабочий аналог (Remotion/Blender/FFmpeg/HTML).
+- **Внешние генеративные API** без ключей не вызывай. Локальный процедурный провайдер ассетов работает офлайн.
+- **Корень рабочего пространства** — только `projects/` и `tools/` (+ `.git`, `.gitignore`). Кэши и временные файлы — `tools/cache`, `tools/temp`; Node — `tools/node`; зависимости — `tools/node_modules`.
+
+## Живой предпросмотр Remotion
+
+Как только появился каркас Remotion-ролика, запусти в фоне `tools\node\node.exe tools\scripts\studio.mjs <имя> --no-open` и открой вкладку `http://localhost:3100/<Комп>` (занят порт — `--port=`). Studio сам обновляется после правок. Для смешанных проектов предпросмотр — `kinetica preview <имя> --scene=<id> --scale=50 --samples=8` (Blender: старт/середина/конец в `previews/lookdev/<sceneId>_sheet.png`; Remotion — через `qa-stills`) и `qa-stills` по Remotion-композициям; полный ролик — `kinetica render`.
+
+## Качество и тесты (без доказательства не закрывать задачи)
+
+- **Вкус и арт-ревью:** `brief.md`, `STYLE.md`, `SHOTS.md` заполнены; рискованная сцена проверена первой дешёвым look-dev (сетка просмотрена через `read`); для ключевого движения сравнены 2–3 варианта; `REVIEW.md` по рубрике `visual-critic` (1–5): нет оценок 1, взвешенный балл ≥ 3.5, быстрые вопросы вкуса закрыты; утверждённые версии сохранены. Последний кадр/переходы/длительность/звук проверены на финальном файле.
+- Remotion 2D: `tsc --noEmit`, `lint-project.mjs` (0 ошибок), `qa-stills` (кадр 0, середины сцен, стыки S-12/S/S+12, финал; сетка просмотрена), финальный рендер, для вертикали — проверка аудио через `ffprobe`/`volumedetect`. Тексты, цвета, тайминги — в одном объекте настроек (`PROJECT`), проверить самую длинную фразу и короткое аудио.
+- Unified Studio: `kinetica render` должен завершиться `status: succeeded`, `qa_reports/qa_report.json` — `ok: true`; `contact_sheet.png` просмотрен; для длинных/смешанных — проверить длительность, звук, отсутствие пустых кадров. Титры, которые должны быть идеально читаемы, — слоем Remotion поверх 3D; 3D-сцена без look-dev-превью на полный рендер не запускается.
+- Изменения ядра/адаптеров/QA: обязательно `tools\node\node.exe --test tools\tests\` (unit + интеграционные с реальными движками). Если движок отсутствует — тест получает SKIPPED с причиной, а не выдаётся за успешный.
+- Обновляй `tools/PROJECT_STATUS.md`, `tools/TASK_TRACKER.md`, `tools/CHANGELOG.md` в конце сессии; архитектурные решения — в `tools/DECISIONS.md`.
+
+## Git и процесс (ADE)
+
+- Репозиторий: приватный GitHub `mtul-design/kinetica-studio` (ветка `main`). **В GitHub коммитится только `tools/`** (исходники студии) + корневой `.gitignore`; `projects/` — локальные данные и в git не попадают.
+- Не коммить: `projects/`, `tools/node/`, `tools/node_modules/`, `tools/cache/`, `tools/temp/`, `.env`, ключи, `__pycache__/`, `*.pyc`, `renders/`, `jobs/`, `logs/`, `previews/lookdev/`.
+- Перед изменениями: `git status`, `git diff`; коммиты осмысленные: `feat:`, `fix:`, `docs:`, `test:`, `chore:`. После изменений — тесты, затем коммит и push в `origin main` (при TLS-ошибке: `git -c http.sslBackend=openssl -c http.version=HTTP/1.1 -c http.postBuffer=524288000 push origin main`).
+- Не перезаписывай успешные версии без причины: рендеры пишутся атомарно, кэш сцен инвалидируется по подписи исходников/настроек.
+
+## Запрещено
+
+- Возвращать глобальный лимит 15 с / 900 кадров / 4 сцены как обязательный.
+- Писать документацию о возможностях, которых нет; скрывать падения; выдавать непроверенное за готовое.
+- Создавать второй независимый Remotion/Blender/Node; использовать чужие инструменты вместо существующих (`W:\program files\blender\blender.exe`, `tools/node_modules`, `tools/node/node.exe`, `ffmpeg`).
+- Добавлять тяжёлые инфраструктурные зависимости (Postgres/Redis/FastAPI/Temporal) без работающей инсталляции и без реальной необходимости — текущий файловый job-store самодостаточен.
+- Класть что-либо в корень рабочего пространства, кроме `projects/` и `tools/` (и служебных `.git`, `.gitignore`).

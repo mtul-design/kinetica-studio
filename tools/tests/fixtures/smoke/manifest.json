@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "smoke",
+  "title": "Kinetica pipeline smoke fixture",
+  "format": { "width": 320, "height": 180, "fps": 24 },
+  "output": "exports/smoke.mp4",
+  "maxSceneAttempts": 2,
+  "qa": { "sampleFrames": 4, "minStd": 2.0, "freezeDetect": false },
+  "scenes": [
+    {
+      "id": "cube-3d",
+      "engine": "blender",
+      "durationFrames": 8,
+      "source": "source/blender/scene.py",
+      "settings": { "engine": "BLENDER_EEVEE", "samples": 8, "chunkFrames": 4 }
+    },
+    {
+      "id": "card-2d",
+      "engine": "remotion",
+      "durationFrames": 12,
+      "entry": "source/remotion/index.tsx",
+      "composition": "SmokeCard",
+      "settings": { "chunkFrames": 5, "crf": 24, "concurrency": 2 }
+    }
+  ]
+}

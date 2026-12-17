@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-motion-studio.local/schemas/animation.schema.json",
+  "title": "MotionSpec Animation Parameters v1",
+  "description": "Animation data accepted inside engine-specific `settings.animation` blocks. Keyframes are engine-agnostic; adapters map them to Blender fcurves or Remotion interpolate().",
+  "type": "object",
+  "properties": {
+    "fps": { "type": "integer", "minimum": 1 },
+    "durationFrames": { "type": "integer", "minimum": 1 },
+    "easings": {
+      "type": "object",
+      "description": "Named cubic-bezier curves, e.g. enter: [0.45, 0, 0.15, 1]",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "number" },
+        "minItems": 4,
+        "maxItems": 4
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target", "property", "keyframes"],
+        "properties": {
+          "target": { "type": "string" },
+          "property": { "type": "string" },
+          "keyframes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["frame", "value"],
+              "properties": {
+                "frame": { "type": "number", "minimum": 0 },
+                "value": {},
+                "easing": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

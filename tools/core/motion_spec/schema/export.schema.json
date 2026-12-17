@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-motion-studio.local/schemas/export.schema.json",
+  "title": "MotionSpec Export Settings v1",
+  "type": "object",
+  "properties": {
+    "format": { "enum": ["mp4"] },
+    "videoCodec": { "enum": ["h264"] },
+    "audioCodec": { "enum": ["aac", "none"] },
+    "crf": { "type": "integer", "minimum": 0, "maximum": 51 },
+    "preset": { "type": "string" },
+    "pixelFormat": { "enum": ["yuv420p"] },
+    "faststart": { "type": "boolean" },
+    "width": { "type": "integer", "minimum": 2, "multipleOf": 2 },
+    "height": { "type": "integer", "minimum": 2, "multipleOf": 2 },
+    "fps": { "type": "integer", "minimum": 1 }
+  },
+  "additionalProperties": true
+}

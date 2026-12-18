@@ -1,5 +1,20 @@
 # CHANGELOG — Kinetica Studio
 
+## [2026-12-18] — Quest-ролики и синхронизация документации с фактическим составом `projects/`
+
+### Added — проекты Quest (локально, в `projects/`)
+- **`projects/quest`** — ранняя итерация ролика Quest (17.12): HTML-прототип + Python/Remotion, версии `Quest.mp4`, `Quest-motion.mp4`, `Quest-Studio-V3.mp4`.
+- **`projects/quest_promo`** — Remotion-промо «5 приёмов, чтобы сдвинуть зависшую задачу»: 1080×1920 @30, 45,33 с (1360 кадров), звук, 7 сцен; `out/quest_promo.mp4` (22,9 МБ); `REVIEW.md` 4,20/5.
+- **`projects/quest_trip`** — Quest · Две даты: 1080×1920 @60, 38 с, звук; `out/Quest-Trip.mp4` (52,8 МБ), `Quest-Trip.html`, обложка, `Quest-Source.zip`.
+- **`projects/quest_bookmark`** — Quest · Закладка: 1080×1920 @60, 32 с, звук; `out/Quest-Bookmark.mp4` (79,5 МБ), `Quest-Bookmark.html`, обложка, `Quest-Source.zip`.
+- `projects/ionfold` (NØVA CORE · Matter in Motion, 30 с, 1080p60, QA PASS) сохранён; прежние демо (`longform_demo`, `mixed_demo`, `ui_states_demo`, `echoes_3d`, `confetti_club`, `nova_matter`) удалены при реструктуризации 17.12.
+
+### Changed — документация и память
+- Синхронизированы с фактическим составом `projects/`: `tools/projAGENTS_MEMORY.md`, `tools/README.md`, корневой `README.md`, `tools/PROJECT_STATUS.md` (§7), `tools/TASK_TRACKER.md`, `tools/docs/setup/installation.md`.
+- Убраны ссылки на удалённые демо и расхождения в счётчиках тестов: `tools/TESTING_STRATEGY.md`, `tools/REQUIREMENTS.md`, `tools/IMPLEMENTATION_PLAN.md`, `tools/INTEGRATIONS.md`, `tools/docs/engines/blender.md`, `tools/docs/specifications/motion-spec.md`, `tools/docs/troubleshooting/common-issues.md`, `tools/docs/agents/roles.md`, `tools/skills/README.md`, `tools/agents/creative.md`, `tools/engines/blender/README.md`, `tools/.opencode/skills/{unified-studio,blender-motion,video-orchestrator}`, `tools/skills/{studio/unified-studio,blender/3d-motion}`.
+- Счётчики тестов приведены к фактическим: 12 unit + 8 integration = 20/20; интеграционная проверка длинного экспорта — `projects/ionfold` (30 с, звук, QA PASS).
+- Удалён нечитаемый mojibake-блок `nova_matter` в `PROJECT_STATUS.md` и `TASK_TRACKER.md`, заменён исторической справкой.
+
 ## [2026-12-17] — Реструктуризация: корень = `projects/` + `tools/`, в GitHub только `tools/`
 
 ### Changed

@@ -1,5 +1,7 @@
 # REQUIREMENTS — требования и трассировка
 
+> **Историческая справка (2026-12-18):** таблица отражает трассировку задания от 2026-12-16; демо `longform_demo`, `mixed_demo`, `ui_states_demo`, `echoes_3d`, `confetti_club`, `nova_matter` удалены при реструктуризации 17.12. Актуальные проекты и доказательства — `PROJECT_STATUS.md` §7 (`ionfold`, `quest`, `quest_promo`, `quest_trip`, `quest_bookmark`, `_template`).
+
 ## A. Ключевые требования из первого задания (интеграция Blender + Remotion + FFmpeg)
 
 | # | Требование | Статус | Доказательство / примечание |
@@ -24,7 +26,7 @@
 | A18 | Автоматический QA и цикл самокоррекции | **Частично** | Технический QA + пустые кадры + contact sheet + Supervisor rerender/пересборка (DONE, тесты); vision/оптический поток — нет (PARTIAL) |
 | A19 | Проектная структура (specification/source/assets/renders/previews/exports/qa_reports/logs/manifest.json) | **Выполнено** | Каталоги создаются пайплайном; `projects/mixed_demo` содержит source/renders/exports/qa_reports/logs/jobs/manifest.json; `previews/` создаётся адаптерами |
 | A20 | Приёмочные проекты (2D motion, kinetic typography, 3D, liquid glass, interactive UI, combined) | **Выполнено с оговоркой** | T1/T2 — `longform_demo` (логотип+частицы, кинетическая типографика); T3/T4 — Blender-сцены `mixed_demo`; T5 — `ui_states_demo` (Remotion-видео + HTML-аналог, Rive не установлен); T6 — `mixed_demo`. У всех исходники, рендер, QA-отчёт |
-| A21 | Тесты (unit/integration/e2e), SKIPPED с причиной при отсутствии движка | **Выполнено** | `tests/unit.test.mjs` (11), `tests/integration.test.mjs` (7) — все проходят; E2E-артефакты проверяются тестом acceptance |
+| A21 | Тесты (unit/integration/e2e), SKIPPED с причиной при отсутствии движка | **Выполнено** | `tests/unit.test.mjs` (12), `tests/integration.test.mjs` (8) — 20/20 pass, 0 skipped; acceptance-проверка длинного экспорта — `ionfold` (30 с) |
 | A22 | Генеративные ассеты: универсальный провайдер, работа без внешних API, кэш/метаданные | **Частично** | Локальный процедурный провайдер работает и протестирован; OpenAI-совместимый image-адаптер реализован, живьём не проверялся; видео/3D/аудио — не реализованы (нет ключей/окружения) |
 | A23 | Безопасность: секреты, изоляция, лимиты, таймауты, очистка | **Частично** | Валидация путей/ID, spawn без shell, таймауты, `.env` игнор, отсутствие секретов в логах, документированные риски; нет контейнерной изоляции, budget-гарда и авто-ротации логов (SECURITY.md) |
 | A24 | Обязательные документы и структура каталогов | **Выполнено** | README, AGENTS, ARCHITECTURE, IMPLEMENTATION_PLAN, PROJECT_STATUS, TASK_TRACKER, DECISIONS, REQUIREMENTS, INTEGRATIONS, TESTING_STRATEGY, SECURITY, CHANGELOG, .env.example, docs/*, agents/, skills/, integrations/, infrastructure/, quality/, tests/, core/, engines/, config/, assets/ |
@@ -35,7 +37,7 @@
 
 | # | Требование | Статус | Доказательство |
 |---|---|---|---|
-| B1 | Видео длиннее 15 секунд | **Выполнено** | `longform_demo` 20.00 с (600 кадров @30), `mixed_demo` 19.50 с (585 кадров @30); QA PASS |
+| B1 | Видео длиннее 15 секунд | **Выполнено** | `projects/ionfold` 30.00 с (1800 кадров @60, звук, QA PASS); Quest-ролики 32–45,33 с; исторические демо 20 с / 19.5 с удалены 17.12 |
 | B2 | Использовать скилл `ade` | **Выполнено** | Навык загружен и применяется: документационный гейт, проверки, `PROJECT_STATUS`/`TASK_TRACKER`/`CHANGELOG`, `projAGENTS_MEMORY.md`, коммиты |
 | B3 | Залить существующее состояние в приватный GitHub-репозиторий и коммитить изменения | **Выполнено** | `gh repo create kinetica-studio --private`; baseline-коммит и последующие изменения в `main` (`origin`) |
 | B4 | Назвать систему нормальным именем | **Выполнено** | **Kinetica Studio** (README, AGENTS, CLI, документация) |

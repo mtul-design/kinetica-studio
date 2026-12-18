@@ -30,11 +30,11 @@
 ```json
 {
   "role": "remotion-agent | blender-agent | ...",
-  "projectId": "mixed_demo",
-  "sceneId": "type-2d",
-  "artifacts": ["projects/mixed_demo/source/remotion/index.tsx"],
-  "clip": "renders/scenes/type-2d.mp4",
-  "validation": { "ok": true, "duration": 5.0, "width": 1920, "height": 1080 },
+  "projectId": "ionfold",
+  "sceneId": "master",
+  "artifacts": ["projects/ionfold/index.tsx"],
+  "clip": "renders/scenes/master.mp4",
+  "validation": { "ok": true, "duration": 30.0, "width": 1920, "height": 1080 },
   "notes": "…",
   "limitations": []
 }

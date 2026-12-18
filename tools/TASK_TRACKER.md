@@ -1,6 +1,8 @@
 # TASK_TRACKER — Kinetica Studio
 
-Статусы: `DONE` — выполнено и проверено; `PARTIAL` — рабочая часть проверена, часть ограничена; `PLANNED` — не начато; `BLOCKED` — внешнее ограничение. Обновлено 2026-12-16.
+> **Историческая справка (2026-12-18):** проекты `longform_demo`, `mixed_demo`, `ui_states_demo`, `echoes_3d`, `confetti_club`, `nova_matter` и прежние `quest_*` удалены при реструктуризации 17.12. Актуальные проекты — `ionfold`, `quest`, `quest_promo`, `quest_trip`, `quest_bookmark`, `_template` (см. `PROJECT_STATUS.md` §7). Строки T-015…T-030 ниже — история выполненных проверок.
+
+Статусы: `DONE` — выполнено и проверено; `PARTIAL` — рабочая часть проверена, часть ограничена; `PLANNED` — не начато; `BLOCKED` — внешнее ограничение. Обновлено 2026-12-18.
 
 ## Выполнено (с доказательствами)
 
@@ -42,14 +44,14 @@
 | T-101 | Web UI (Dashboard/New Project/Workspace/Asset Library/Export Center) + FastAPI | P2 | PLANNED | Нет серверного окружения; Phase 7. Обернуть `core/pipeline.mjs`/`JobStore`/`runQA` |
 | T-102 | PostgreSQL/Redis/MinIO/Temporal или распределённые воркеры | P3 | PLANNED | Не нужны для локального режима (ADR-006); нужны при многопользовательской работе |
 | T-103 | Model Provider (Anthropic/OpenAI/Google/Open-source) + LLM-мультиагентная оркестрация (LangGraph) | P2 | BLOCKED | Нет API-ключей в окружении; сначала настроить ключи и тесты реальных вызовов |
-| T-104 | Адаптер Rive / экспорт `.riv` / Lottie | P3 | BLOCKED | Rive не установлен; есть HTML-аналог `ui_states_demo/interactive/index.html` |
+| T-104 | Адаптер Rive / экспорт `.riv` / Lottie | P3 | BLOCKED | Rive не установлен; HTML-аналоги — `projects/quest_trip/out/Quest-Trip.html`, `projects/quest_bookmark/out/Quest-Bookmark.html` |
 | T-105 | Адаптеры After Effects (ExtendScript/UXP) и DaVinci Resolve/Fusion | P3 | BLOCKED | Приложения не установлены; при установке — реализовать `MotionEngineAdapter` |
 | T-106 | OpenCV оптический поток / scene-cut / Vision QA | P2 | PLANNED | OpenCV и vision-модели недоступны; добавить в `quality/` после установки/ключей |
 | T-107 | Blender-пресеты частиц/физики/Geometry Nodes | P3 | PLANNED | Базовые хелперы есть; нужны запекаемые симуляции под чанковый рендер |
 | T-108 | Живой тест `openai-compatible` image-провайдера | P3 | BLOCKED | Нужен `OPENAI_API_KEY`/совместимый endpoint |
 | T-109 | Бюджет-гард внешних API, авто-ротация логов/истории QA | P3 | PLANNED | SECURITY.md §3–§4 |
 | T-110 | CI (GitHub Actions self-hosted Windows runner) | P3 | PLANNED | Нужен runner с Blender/FFmpeg/Node |
-| T-111 | Полноценная «трансформация логотипа» в Test 1 (сейчас появление + орбиты + дыхание) | P3 | PLANNED | При желании расширить акт 1 `longform_demo` |
+| T-111 | Полноценная «трансформация логотипа» в Test 1 (сейчас появление + орбиты + дыхание) | P3 | PLANNED | Исторический проект `longform_demo` удалён; при необходимости расширить 2D-ролик на базе `quest_promo` или нового проекта |
 | T-112 | Автоматическая браузерная проверка `interactive/index.html` | P3 | PLANNED | Нет запущенной браузерной автоматизации для локального HTML |
 
 ## Блокеры
@@ -57,8 +59,8 @@
 - After Effects, DaVinci Resolve/Fusion, Rive, OpenCV, Docker/Postgres/Redis — не установлены.
 - Сеть до GitHub периодически нестабильна (TLS/schannel); push выполнен с повтором.
 
-| T-029 | `nova_matter` ? 30-????????? ????????? ????? N?VA ? MATTER IN MOTION (Blender + Remotion + FFmpeg, ??????? B) | P1 | DONE | `projects/nova_matter`: `exports/nova_matter.mp4` 66.9 ??, 30.0 ? / 1800 ?????? / 1920?1080 @60; QA PASS (`ok:true`, 36 ???????, 0 issues); ???? ?14.9 LUFS / ?1.0 dBFS (514 cue); `REVIEW.md` 4.00/5; `README.md` ? ??????, ???????, ??????????? |
-| T-030 | `nova_matter` ? ?????????? ???? ? 39 ??????????? ?????? ?? ?????????? MP4 | P1 | DONE | `exports/nova_matter_contact_sheet.png` (20 ??????), `exports/control_frames/*.png` (39), `source/make_contact_sheet.py`; ??? 10 ?????? ????????? |
+## История удалённых проектов (реструктуризация 17.12)
+- `nova_matter` (NØVA CORE / Matter in Motion, 30 с, 1920×1080 @60, Blender + Remotion + FFmpeg) — выполнен и удалён; заменён `projects/ionfold`.
 
 - [x] 2026-12-17 · Ionfold — девять сцен, контроль стыков и звука.
 
@@ -67,6 +69,17 @@
 | ID | Задача | Приоритет | Статус | Результат / доказательство |
 |---|---|---|---|---|
 | T-031 | Корень только `projects/` и `tools/`; движок/навыки/доки/зависимости перенесены в `tools/` | P0 | DONE | `core/tools.mjs` (`TOOLS_DIR`/`ROOT`), `resolvePublicDir`, Junction `projects/node_modules` → `tools/node_modules`; `tools/scripts`, `tools/core`, `tools/engines`, `tools/quality`, `tools/src`, `tools/tests`, `tools/public`, `tools/docs`, `tools/.opencode/skills` |
-| T-032 | Удалены ненужные файлы/проекты/кэши | P1 | DONE | удалены `FormaNova/`, старые проекты и все кэши/рендеры/логи; оставлены `projects/ionfold` и `projects/_template` |
+| T-032 | Удалены ненужные файлы/проекты/кэши | P1 | DONE | удалены `FormaNova/`, старые проекты и все кэши/рендеры/логи; на момент реструктуризации оставлены `projects/ionfold` и `projects/_template`; 17–18.12 созданы новые Quest-проекты (см. ниже) |
 | T-033 | GitHub: только исходники `tools/`, чистая история | P0 | DONE | whitelist `.gitignore`, orphan-коммит + force-push `origin main`; локальный архив прежней истории — `archive/pre-restructure` |
 | T-034 | Проверка после реструктуризации | P0 | DONE | `doctor` READY; `tsc --noEmit -p tools/tsconfig.json` 0 ошибок; `tools\node\node.exe --test tools\tests\` 20/20 pass |
+
+## 2026-12-17–18 · Текущие проекты и синхронизация документации
+
+| ID | Задача | Приоритет | Статус | Результат / доказательство |
+|---|---|---|---|---|
+| T-035 | `projects/ionfold` — NØVA CORE · Matter in Motion | P0 | DONE | 30 с, 1920×1080 @60, звук; `exports/NOVA.mp4` (71 МБ), QA PASS; `REVIEW.md` 4/5; мастер `master.ps1`; интеграционный тест `kept project ionfold has a 30s export with passing QA report` |
+| T-036 | `projects/quest` — ранняя итерация ролика Quest | P2 | DONE | HTML-прототип + Python/Remotion; версии `Quest.mp4`, `Quest-motion.mp4`, `Quest-Studio-V3.mp4`; черновик без `out/` |
+| T-037 | `projects/quest_promo` — Remotion-промо «5 приёмов…» | P1 | DONE | 1080×1920 @30, 45,33 с (1360 кадров), звук, 7 сцен; `out/quest_promo.mp4` (22,9 МБ); `REVIEW.md` 4,20/5 |
+| T-038 | `projects/quest_trip` — Quest · Две даты | P1 | DONE | 1080×1920 @60, 38 с, звук; `out/Quest-Trip.mp4` (52,8 МБ), `Quest-Trip.html`, обложка, `Quest-Source.zip` |
+| T-039 | `projects/quest_bookmark` — Quest · Закладка | P1 | DONE | 1080×1920 @60, 32 с, звук; `out/Quest-Bookmark.mp4` (79,5 МБ), `Quest-Bookmark.html`, обложка, `Quest-Source.zip` |
+| T-040 | Документация и память синхронизированы с фактическим составом `projects/` | P1 | DONE | обновлены `projAGENTS_MEMORY.md`, `README.md`, `PROJECT_STATUS.md`, `TASK_TRACKER.md`, `CHANGELOG.md`, `TESTING_STRATEGY.md`, `REQUIREMENTS.md`, `IMPLEMENTATION_PLAN.md`, `INTEGRATIONS.md`, `docs/setup/installation.md`, `docs/engines/blender.md`, `docs/specifications/motion-spec.md`, `docs/troubleshooting/common-issues.md`, `docs/agents/roles.md`, `skills/README.md`, `agents/creative.md`, `engines/blender/README.md`, скиллы `.opencode/skills/*`; убраны ссылки на удалённые демо и расхождения в счётчиках тестов |

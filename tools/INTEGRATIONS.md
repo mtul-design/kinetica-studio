@@ -1,15 +1,15 @@
 # INTEGRATIONS — реестр интеграций и результаты инспекции окружения
 
-Дата инспекции: 2026-12-16. Машина: Windows, рабочая папка `W:\ВАЖНОЕ\AI projects\Монтаж видео` (корень Kinetica Studio). Все проверки выполнены реальным запуском инструментов; ничего не устанавливалось заново и не дублировалось.
+Дата инспекции: 2026-12-16 (состав проектов и ссылки актуализированы 2026-12-18). Машина: Windows, рабочая папка `W:\ВАЖНОЕ\AI projects\Монтаж видео` (корень Kinetica Studio). Все проверки выполнены реальным запуском инструментов; ничего не устанавливалось заново и не дублировалось.
 
 ## 1. Сводная таблица интеграций
 
 | Компонент | Расположение / версия | Статус | Чем подтверждено |
 |---|---|---|---|
 | Node.js (bundled) | `tools\node\node.exe`, v26.15.0 (в PATH нет) | **Verified** | `doctor`, все CLI-команды и тесты |
-| Remotion (existing) | `node_modules`, `remotion@4.0.548`, `@remotion/cli@4.0.548`, `@remotion/bundler`, `@remotion/renderer` | **Verified** | `doctor`, интеграционные тесты, рендеры `longform_demo`, `mixed_demo`, существующие `out/*.mp4` |
+| Remotion (existing) | `node_modules`, `remotion@4.0.548`, `@remotion/cli@4.0.548`, `@remotion/bundler`, `@remotion/renderer` | **Verified** | `doctor`, интеграционные тесты, рендеры `ionfold` и Quest-проектов, существующие `out/*.mp4` |
 | React / TypeScript | React 18.3.1, TypeScript 5.7.2 | **Verified** | `tsc --noEmit` (0 ошибок) |
-| Blender (existing) | `W:\program files\blender\blender.exe`, 4.1.1 (build e1743a0317bc, 2024-04-15), Python 3.11.7 | **Verified** | `doctor`, фоновый Python-пробник, генерация `.blend`, рендер сцен `mixed_demo` и фикстуры `tests/fixtures/smoke` |
+| Blender (existing) | `W:\program files\blender\blender.exe`, 4.1.1 (build e1743a0317bc, 2024-04-15), Python 3.11.7 | **Verified** | `doctor`, фоновый Python-пробник, генерация `.blend`, рендер сцен `ionfold` и фикстуры `tests/fixtures/smoke` |
 | FFmpeg | `W:\FFmpeg\ffmpeg-7.1-full_build\bin\ffmpeg.exe` (в PATH), 7.1-full_build-www.gyan.dev | **Verified** | probe/encode/concat/mux/extract в тестах и рендерах |
 | FFprobe | `W:\FFmpeg\ffmpeg-7.1-full_build\bin\ffprobe.exe` (в PATH) | **Verified** | `probe()` в QA и валидации клипов |
 | Python (QA/ассеты) | `C:\Users\yatsi\AppData\Local\Programs\Python\Python312\python.exe`, 3.12.10, Pillow + NumPy | **Verified** | `doctor`, `quality/analyze_frames.py`, `integrations/procedural_asset.py`, тесты |
@@ -20,7 +20,7 @@
 | Внешние video/3D/audio/TTS модели | — | **Not configured** | ключей/сервисов в окружении нет; не имитируются |
 | After Effects | не установлен | **Unavailable** | поиск в Program Files/реестре; `doctor` показывает `not installed`; адаптер не создавался |
 | DaVinci Resolve / Fusion | не установлен | **Unavailable** | то же; адаптер не создавался |
-| Rive | не установлен | **Unavailable** | то же; для Test 5 сделан HTML/CSS/JS-аналог state machine |
+| Rive | не установлен | **Unavailable** | то же; для Test 5 сделаны HTML/CSS/JS-аналоги (`projects/quest_trip/out/Quest-Trip.html`, `projects/quest_bookmark/out/Quest-Bookmark.html`) |
 | GitHub | приватный репозиторий `https://github.com/mtul-design/kinetica-studio` (аккаунт `mtul-design`, `gh` авторизован) | **Verified** | baseline и изменения запушены в `main` |
 
 ## 2. Инспекция существующего Remotion-окружения
@@ -30,7 +30,7 @@
 - **Точки входа**: `src/index.ts` → `src/Root.tsx` (общий Studio, `require.context` по `projects/*/Video.tsx`); у каждого проекта свой `projects/<имя>/index.tsx` (`registerRoot`) и `tsconfig.json`.
 - **Скрипты**: `scripts/new-project.mjs` (копия `_template`), `studio.mjs` (запуск Remotion Studio), `qa-stills.mjs` (`@remotion/bundler` + `openBrowser` + `selectComposition` + `renderStill`, контактный лист через FFmpeg), `lint-project.mjs` (гигиена кода 2D-проектов), `fetch-sound.mjs`.
 - **Инфраструктура рендера**: локальный Remotion CLI (`@remotion/cli`) и Node API (`bundle`, `openBrowser`, `selectComposition`, `renderMedia`). Никаких внешних сервисов, Lambda, облачных рендер-провайдеров или серверлесс-таймаутов не используется.
-- **Проекты**: `echoes_promo`, `quest_chaos`, `quest_day`, `quest_promo`, `quest_three`, `quest_vertical` (все на 900 кадров / 60 fps = 15 с, результат в `projects/*/out/*.mp4`) и `_template`. Они сохранены без изменений; после правок `Root.tsx` по-прежнему видны в Studio (проверено `remotion compositions`: все старые композиции + новая 600-кадровая).
+- **Проекты (на 2026-12-18)**: `ionfold`, `quest`, `quest_promo`, `quest_trip`, `quest_bookmark`, `_template`. Ранее перечисленные `echoes_promo`, `quest_chaos`, `quest_day`, `quest_three`, `quest_vertical` и старые версии удалены при реструктуризации 17.12; `quest_promo` и остальные Quest-проекты созданы заново 17–18.12.
 - **Скиллы**: `.opencode/skills/` — `video-orchestrator`, `motion-levels-1-2`, `soundexpert`, `motion-design`, официальные `remotion-*` (16 шт.).
 
 ## 3. Причина ограничения «15 секунд» — найдена и устранена
@@ -58,8 +58,8 @@
 
 **Доказательства:**
 - `scripts/new-project.mjs tmp_smoke --duration=20 --fps=30` → `remotion compositions src/index.ts`: `TmpSmoke 30 1920x1080 600 (20.00 sec)`.
-- `projects/longform_demo`: 600 кадров @30fps = 20 с, один Remotion-пайплайн (чанки 200 кадров), `exports/longform_demo.mp4` 20 с, QA PASS.
-- `projects/mixed_demo`: 585 кадров @30fps = 19.5 с, 5 сцен (2 Blender + 3 Remotion) + звук FFmpeg, QA PASS.
+- Актуальное подтверждение: `projects/ionfold` — 30 с (1800 кадров @60, звук, QA PASS); Quest-ролики — 32–45,33 с.
+- Исторические доказательства (демо удалены 17.12): `longform_demo` — 600 кадров @30fps = 20 с, `exports/longform_demo.mp4`, QA PASS; `mixed_demo` — 585 кадров @30fps = 19.5 с, 5 сцен (2 Blender + 3 Remotion) + звук FFmpeg, QA PASS.
 - Регрессионные unit-тесты: `MotionSpec accepts arbitrary project durations (no 15s/900-frame cap)` (5 с … 3600 с), `Director plans long-form...` (300 с = 9000 кадров).
 
 ## 4. Blender — инспекция и интеграция
@@ -73,14 +73,14 @@
   - `generate()` — запускает Python-скрипт сцены в `-b --factory-startup`, скрипт строит сцену и сохраняет `.blend` в `projects/<имя>/source/blender/generated/<sceneId>.blend`;
   - `render()` — рендерит чанки кадров из `.blend` (`-b file.blend -o <abs prefix> -s A -e B -a`) в PNG (чанки кэшируются маркером с renderKey), затем FFmpeg кодирует PNG-последовательность в H.264 yuv420p;
   - `preview()` — кадр из готового клипа; `cleanup()` — удаление чанков/клипа по запросу.
-- **Скорость на этой машине** (AMD Ryzen 5 5625U, 6 ядер/12 потоков, Radeon iGPU): одиночный кадр 1920x1080 EEVEE из готового `.blend` — около 5–9 с с учётом старта Blender (~3–5 с) и компиляции шейдеров; полные сцены `mixed_demo` (90 и 75 кадров, чанки 45/75) отрендерены в фоне без GUI (фактические длительности — в `PROJECT_STATUS.md`).
+- **Скорость на этой машине** (AMD Ryzen 5 5625U, 6 ядер/12 потоков, Radeon iGPU): одиночный кадр 1920x1080 EEVEE из готового `.blend` — около 5–9 с с учётом старта Blender (~3–5 с) и компиляции шейдеров; исторические замеры `mixed_demo` (90 и 75 кадров, чанки 45/75; проект удалён 17.12) — в `PROJECT_STATUS.md`.
 - **Ограничения**: EEVEE legacy использует screen-space refraction/SSR для стекла (приближение, не path tracing); Cycles доступен (`settings.engine: "CYCLES"`), но на CPU медленнее. GPU-ускорение зависит от драйверов. Сложные симуляции (частицы/физика) поддерживаются Python API Blender, готовых пресетов в библиотеке пока нет (базовые хелперы и примеры есть).
 
 ## 5. FFmpeg / FFprobe
 
 - `ffmpeg 7.1-full_build-www.gyan.dev` и `ffprobe` в PATH (`W:\FFmpeg\ffmpeg-7.1-full_build\bin\`); конфигурация включает libx264, libx265, AAC, zscale (libzimg), lavfi и др.
 - Использование в системе (`engines/ffmpeg.mjs`): `probe()` (JSON ffprobe: разрешение, r/avg/effective fps, кадры, длительность, кодеки, pixel format, аудио), `encodeImageSequence()` (PNG → H.264 yuv420p, `-frames:v` ограничивает длину), `concatClips()` (сначала stream-copy через concat demuxer с проверкой длительности; при несовпадении — нормализованный re-encode `fps/scale/setsar/format=yuv420p` + concat), `muxAudio()` (loop/pad/trim по длительности видео, `volume`, `afade` out, AAC 192k, видео stream-copy), `extractFrame()`, `makeContactSheet()`.
-- Проверка: интеграционные тесты (сборка 2 движков + звук в `mixed_demo`), юнит‑прогон probe на реальных файлах.
+- Проверка: интеграционные тесты (сборка 2 движков + звук на фикстуре smoke), юнит-прогон probe на реальных файлах.
 
 ## 6. Python (QA и локальные ассеты)
 

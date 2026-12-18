@@ -51,12 +51,12 @@
 
 Маркер `renders/scenes/<sceneId>.json` хранит подпись, путь к клипу, probe-результат; совпадение подписи + валидный клип → сцена `cached`. Любое изменение исходника/настройки/формата/кода адаптера автоматически вызывает перерендер.
 
-## Пример (смешанный проект)
-См. `projects/mixed_demo/manifest.json`: 5 сцен (Blender 90 + Remotion 150 + Blender 75 + Remotion 150 + Remotion 120 = 585 кадров = 19.5 с при 30 fps), звук `music-soft-tech.mp3` (loop, fadeOut 1.6 с), `qa.sampleFrames = 14`.
+## Пример (Remotion-проект)
+См. `projects/ionfold/manifest.json`: 1 Remotion-сцена `master` (1800 кадров = 30 с при 60 fps), звук `score.wav`, `qa.sampleFrames = 24`. Исторический пример многодвижкового манифеста (`projects/mixed_demo`, 5 сцен) удалён при реструктуризации 17.12.
 
 ## Валидация в коде
 ```js
 import { loadManifest, validateManifest, totalFrames } from './core/motion_spec/index.mjs';
-const manifest = loadManifest('projects/mixed_demo', { expectedId: 'mixed_demo' });
+const manifest = loadManifest('projects/ionfold', { expectedId: 'ionfold' });
 ```
 Ошибки собираются все сразу и бросаются `ManifestError` со списком.

@@ -105,4 +105,4 @@ $env:STUDIO_BLENDER_LIB = (Resolve-Path .\engines\blender\templates).Path
 - PNG-кадры всех чанков хранятся в `renders/chunks/<sceneId>/blender/frames` до сборки — следи за местом на диске.
 - Симуляции частиц/физики (Rigid Body, Particle System, Geometry Nodes) доступны через `bpy`, но готовых шаблонов в библиотеке пока нет; при использовании проверяй одиночным кадром и помни, что симуляция должна быть запечена/детерминирована до рендера чанков (каждый чанк запускает Blender заново из `.blend` — для симуляций запекай кэш в `.blend` при генерации).
 
-Документация: https://docs.blender.org/api/4.1/ · примеры: `engines/blender/scripts/hello_cube.py`, `projects/mixed_demo/source/blender/*.py`.
+Документация: https://docs.blender.org/api/4.1/ · примеры: `engines/blender/scripts/hello_cube.py`, `projects/ionfold/source/blender/model.py`.

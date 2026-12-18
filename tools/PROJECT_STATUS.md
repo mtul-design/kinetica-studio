@@ -1,7 +1,8 @@
 # PROJECT_STATUS — фактическое состояние Kinetica Studio
 
-**Дата:** 2026-12-16  
-**Репозиторий:** приватный GitHub `https://github.com/mtul-design/kinetica-studio` (ветка `main`; baseline-коммит `c95d325`, изменения этой сессии — `0182346` (ядро/адаптеры/тесты), `9853330` (приёмочные проекты), `c06b3fb` (документация/скиллы) и финальный docs-коммит; всё запушено в `origin/main`).  
+**Дата:** 2026-12-18  
+**Примечание:** §1–§5 — исторические проверки 2026-12-16; приёмочные демо (`longform_demo`, `mixed_demo`, `ui_states_demo`, `echoes_3d`, `confetti_club`, `nova_matter`) удалены при реструктуризации 17.12. Актуальный состав `projects/` и статус — в §7.
+**Репозиторий:** приватный GitHub `https://github.com/mtul-design/kinetica-studio` (ветка `main`; локально на 2026-12-18 — коммит `339c94a`, на 1 коммит впереди `origin/main`).  
 **Система:** Kinetica Studio — Remotion 4.0.548 + Blender 4.1.1 + FFmpeg 7.1, локальный файловый пайплайн с возобновляемым рендером и автоматическим QA.
 
 ## 1. Что проверено и работает (с доказательствами)
@@ -25,7 +26,9 @@
 | 12-секундный 3D-ролик «КОНФЕТТИ CLUB» (3 Blender-сцены + Remotion + FFmpeg-звук) | **Verified** | `projects/confetti_club`: `exports/confetti_club.mp4` 6.65 МБ, 12.0 с / 360 кадров / 1080×1920 @30, QA PASS (20 кадров, 0 issues), звук mean −19.5 dB / max −4.2 dB / −16.8 LUFS; 3D-коробка с крышкой и бантом, 39 форм конфетти, монета-смайлик с подмигиванием, 3D-«УРА!», финалка Remotion «ПОВОД — ПРОСТО ТАК.»; `REVIEW.md` 4.00/5, look-dev и 6 правок |
 | Вкус, арт-дирекшн и look-dev (`art-direction`, `art-director`, `visual-critic`, `3d-artist`, `cinematographer`, `motion-designer`, `kinetica preview`) | **Verified (процесс + инструмент)** | Навыки и шаблоны в `.opencode/skills/` и `skills/`; `AGENTS.md`, `video-orchestrator`, `motion-levels-1-2`, `unified-studio`, `blender-motion`, роли агентов обновлены; `kinetica preview` проверен интеграционным тестом на Blender+Remotion smoke (сетки `previews/lookdev/*_sheet.png`, без клипов сцен); `add_bevel` проверен в Blender 4.1.1; рубрика `visual-critic`: нет оценок 1, взвешенный балл ≥ 3.5. Автоматической оценки эстетики по-прежнему нет — оценивает агент/человек по кадрам |
 
-## 2. Приёмочные проекты (реальные рендеры)
+## 2. Приёмочные проекты (исторические; удалены при реструктуризации 17.12)
+
+> Эти рендеры были проверены 2026-12-16 и удалены 17.12. В интеграционном тесте их заменил `projects/ionfold` (30 с, звук, QA PASS); фактический состав `projects/` — в §7.
 
 | Проект | Движки | Параметры | Результат | QA |
 |---|---|---|---|---|
@@ -100,24 +103,16 @@ tools\node\node.exe --test tests\
 ## 6. Как запустить и продолжить
 
 ```powershell
-tools\node\node.exe scripts\kinetica.mjs doctor
-tools\node\node.exe --test tests\
-tools\node\node.exe scripts\kinetica.mjs render mixed_demo
-tools\node\node.exe scripts\studio.mjs longform_demo --no-open
+tools\node\node.exe tools\scripts\kinetica.mjs doctor
+tools\node\node.exe --test tools\tests\
+tools\node\node.exe tools\scripts\kinetica.mjs render ionfold
+tools\node\node.exe tools\scripts\studio.mjs quest_promo --no-open
 ```
 Продолжение разработки — по `IMPLEMENTATION_PLAN.md` (ближайшие шаги: ModelProvider/LLM-оркестрация, OpenCV/vision QA, Web UI/FastAPI, адаптеры AE/DaVinci/Rive при установке, пресеты Blender-симуляций, CI). Текущие задачи и блокеры — `TASK_TRACKER.md`; решения — `DECISIONS.md`; интеграции — `INTEGRATIONS.md`.
 
 
-## 2026-12-17 ? `nova_matter` N?VA ? MATTER IN MOTION (30 ?, 1920?1080 @60, 3D + 2D + ????)
-
-| ??????????? | ?????? | ?????????????? |
-|---|---|---|
-| ?????? ????? N?VA ? MATTER IN MOTION | **Verified** | `projects/nova_matter/exports/nova_matter.mp4`: 30.000 ?, 1800 ??????, 1920?1080 @ 60 fps, H.264 yuv420p + AAC 48 ??? stereo, 66.9 ??; QA PASS (`ok:true`, 36 ??????, 0 issues). |
-| 11 ???? (2 Remotion + 9 Blender) | **Verified** | `manifest.json`; ????? ?????????? ??????????? ????????? ? ????????????; ????? ?????? `kinetic_2d` ????????????? ?????? ???, MP4 ??????????. |
-| N?VA CORE, PC2-???????, ????????-????, 3D-???????, 2D?3D ?????? | **Verified** | `nova_lib.py`, `build_particle_cache.py`, `scene_04/05/07/08`, `scene_03_reveal.py`, `scene_06b_rings.py`, `KineticScene.tsx`; look-dev ????? ? ????????? ??????????? ????? ???????????. |
-| ???????????? ???? 120 BPM | **Verified** | `source/audio/soundtrack.wav` + `cues.json` (514 ???????), ?14.9 LUFS, true peak ?1.0 dBFS; ffmpeg ebur128. |
-| ?????????? ???? ? ??????????? ????? | **Verified** | `exports/nova_matter_contact_sheet.png` (20 ??????, 4?5) ? 39 PNG ? `exports/control_frames/`; 10 ?????? ????????? ???????. |
-| ???? / ???-????? | **Verified** | `brief.md`, `STYLE.md`, `SHOTS.md`, `SCENARIO.md`, `REVIEW.md` (4.00/5; ????????? ???????? ????? ??????). |
+## 2026-12-17 · `nova_matter` (удалён при реструктуризации)
+Проект `nova_matter` (NØVA CORE / Matter in Motion, 30 с, 1920×1080 @60, Blender + Remotion + FFmpeg) был выполнен и проверен 17.12, затем удалён при реструктуризации; его место занял `projects/ionfold` (NØVA CORE · Matter in Motion, 30 с, 1080p60, QA PASS).
 
 ## 2026-12-17 · Ionfold
 NØVA CORE — 30 с, 1080p60, AAC. projects/ionfold/exports/NOVA.mp4. QA пройден.
@@ -126,9 +121,23 @@ NØVA CORE — 30 с, 1080p60, AAC. projects/ionfold/exports/NOVA.mp4. QA про
 
 | Изменение | Статус | Доказательство |
 |---|---|---|
-| Корень рабочего пространства состоит из `projects/` и `tools/` (+ `.git`, `.gitignore`) | **Verified** | листинг корня; `projects/ionfold` и `projects/_template` сохранены, `tools/` содержит движок/навыки/документацию/`node`/`node_modules`/`cache`/`temp` |
-| Ненужное удалено | **Verified** | удалены `FormaNova/`, старые проекты (`nova_matter`, `nova_form_in_motion`, `nova_phase`, `echoes_3d`, `confetti_club`, `echoes_promo`, `quest_*`, `longform_demo`, `mixed_demo`, `ui_states_demo`), кэши/рендеры/логи/previews |
+| Корень рабочего пространства состоит из `projects/` и `tools/` (+ `.git`, `.gitignore`) | **Verified** | листинг корня; на момент реструктуризации сохранены `projects/ionfold` и `projects/_template`; `tools/` содержит движок/навыки/документацию/`node`/`node_modules`/`cache`/`temp` |
+| Ненужное удалено | **Verified** | удалены `FormaNova/`, старые проекты (`nova_matter`, `nova_form_in_motion`, `nova_phase`, `echoes_3d`, `confetti_club`, `echoes_promo`, прежние `quest_*`, `longform_demo`, `mixed_demo`, `ui_states_demo`), кэши/рендеры/логи/previews; 17–18.12 созданы новые `quest`, `quest_promo`, `quest_trip`, `quest_bookmark` |
 | Движок работает из `tools/` | **Verified** | `kinetica doctor` — READY; `tsc --noEmit -p tools/tsconfig.json` — 0 ошибок; `tools\node\node.exe --test tools\tests\` — 20/20 pass (12 unit + 8 integration), 0 skipped |
 | Зависимости проектов через `projects/node_modules` Junction → `tools/node_modules` | **Verified** | integration smoke (Remotion bundle проектов + preview) проходит; unit-тест проверяет Junction |
 | В GitHub коммитятся только исходники `tools/` | **Verified** | orphan-коммит в `origin/main`; `git ls-files` содержит только `.gitignore` и `tools/...` (без `tools/node`, `tools/node_modules`, `tools/cache`, `tools/temp`) |
 | Документация обновлена | **Verified** | `tools/README.md`, `tools/AGENTS.md`, `tools/docs/setup/installation.md`, `tools/docs/api/cli.md`, `tools/docs/architecture/overview.md`, `tools/ARCHITECTURE.md`, `tools/DECISIONS.md` (ADR-018), `tools/projAGENTS_MEMORY.md` |
+
+## 7. Актуальный состав `projects/` (2026-12-18)
+
+| Проект | Что это | Готовый результат | Документация / статус |
+|---|---|---|---|
+| `projects/ionfold` | NØVA CORE · Matter in Motion — 30 с, 1920×1080 @60, звук; Blender-модель → Python-рендер → Remotion-слой → синтез звука | `exports/NOVA.mp4` (71 МБ), `qa_reports/` | QA PASS; `REVIEW.md` 4/5; `README.md`, `master.ps1` |
+| `projects/quest` | Ранняя итерация ролика Quest (17.12): HTML-прототип + Python/Remotion | `Quest.mp4`, `Quest-motion.mp4`, `Quest-Studio-V3.mp4` | Черновик без `out/` и README; сценарий/ревью в корне проекта |
+| `projects/quest_promo` | Remotion-промо «5 приёмов, чтобы сдвинуть зависшую задачу» — 1080×1920 @30, 45,33 с (1360 кадров), звук, 7 сцен | `out/quest_promo.mp4` (22,9 МБ) | `REVIEW.md` 4,20/5; `README.md`, `SCENARIO.md`, `CONTRACT.md` |
+| `projects/quest_trip` | Quest · Две даты — 1080×1920 @60, 38 с, звук; Remotion-сцены + Python/Playwright-сборка | `out/Quest-Trip.mp4` (52,8 МБ), `Quest-Trip.html`, обложка, `Quest-Source.zip` | `README.md`, `SCENARIO.md`, `SHOTS.md`, `STYLE.md`, `REVIEW.md` |
+| `projects/quest_bookmark` | Quest · Закладка — 1080×1920 @60, 32 с, звук; извлечённые компоненты прототипа + HTML/CSS-отрисовка и сборка | `out/Quest-Bookmark.mp4` (79,5 МБ), `Quest-Bookmark.html`, обложка, `Quest-Source.zip` | `README.md`, `SCENARIO.md`, `sonic-system.md`; рабочие материалы в `work/` |
+| `projects/_template` | Шаблон нового Remotion-проекта | — | Используется `new-project.mjs` и `src/Root.tsx` |
+
+- `projects/node_modules` — Junction на `tools/node_modules` (локально, не в git).
+- Старые демо (`longform_demo`, `mixed_demo`, `ui_states_demo`, `echoes_3d`, `confetti_club`, `nova_matter`) удалены 17.12; упоминания о них в §1–§6 и других документах — исторические.

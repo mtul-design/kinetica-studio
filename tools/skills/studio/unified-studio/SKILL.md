@@ -105,6 +105,6 @@ kinetica asset --prompt="..." --out=assets/generated/bg.png   # локальны
 - Если сцена упала: смотри `jobs/<jobId>.json` → `scenes[<id>].error` и `logs/<jobId>.log`, исправь причину, повтори `kinetica render <имя>` (успешные сцены не перерендериваются).
 
 ## Границы
-- After Effects, DaVinci Resolve/Fusion, Rive не установлены — не обещай их экспорт. Для интерактивного UI используй Remotion-видео + HTML-аналог (см. `projects/ui_states_demo`).
+- After Effects, DaVinci Resolve/Fusion, Rive не установлены — не обещай их экспорт. Для интерактивного UI используй Remotion-видео + HTML-аналог (см. `projects/quest_promo` и `projects/quest_trip/out/Quest-Trip.html`).
 - Внешние генеративные API — только при наличии ключей; офлайн-ассеты — `local-procedural`.
 - Не создавай фиктивных интеграций и не помечай непроверенное как готовое.

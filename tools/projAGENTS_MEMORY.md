@@ -15,9 +15,15 @@
 - Команды из корня: `tools\node\node.exe tools\scripts\kinetica.mjs <cmd> ...`; тесты: `tools\node\node.exe --test tools\tests\` (20/20: 12 unit + 8 integration); проверка типов: `tools\node\node.exe tools\node_modules\typescript\bin\tsc --noEmit -p tools\tsconfig.json`.
 - `staticFile(...)`: сначала `projects/<id>/public/`, затем `tools/public/`. `tools/scripts/qa-stills.mjs` принимает `--entry=projects/...` (относительно корня) и `--public-dir=...`.
 
-## Проекты
-- Оставлены только `projects/ionfold` (NØVA CORE · Matter in Motion: 30 с, 1920×1080 @60, звук; `exports/NOVA.mp4`, QA PASS; мастер — `projects/ionfold/master.ps1`, кадры-плиты во временный `projects/ionfold/public/ionfold-plates`) и `projects/_template`.
-- Удалены как ненужные: `FormaNova/`, старые демо/quest/echoes/nova_* проекты, кэши/рендеры/логи/previews всех проектов, `cache/`, `temp/`, `public/phase-frames`, `public/ionfold-plates`.
+## Проекты (актуально на 2026-12-18)
+- `projects/ionfold` — NØVA CORE · Matter in Motion: 30 с, 1920×1080 @60, звук; `exports/NOVA.mp4` (71 МБ), QA PASS; мастер — `projects/ionfold/master.ps1` (временные кадры-плиты в `projects/ionfold/public/ionfold-plates`).
+- `projects/quest` — ранняя итерация ролика Quest (17.12): HTML-прототип + Python/Remotion, версии `Quest.mp4`, `Quest-motion.mp4`, `Quest-Studio-V3.mp4`.
+- `projects/quest_promo` — Remotion «5 приёмов, чтобы сдвинуть зависшую задачу»: 1080×1920 @30, 45,33 с (1360 кадров), звук; `out/quest_promo.mp4`; 7 сцен; `REVIEW.md` 4,20/5.
+- `projects/quest_trip` — Quest · Две даты: 1080×1920 @60, 38 с, звук; `out/Quest-Trip.mp4`, `Quest-Trip.html`, обложка и `Quest-Source.zip`.
+- `projects/quest_bookmark` — Quest · Закладка: 1080×1920 @60, 32 с, звук; `out/Quest-Bookmark.mp4`, `Quest-Bookmark.html`, обложка и `Quest-Source.zip`.
+- `projects/_template` — шаблон нового Remotion-проекта.
+- `projects/node_modules` — Junction на `tools/node_modules`.
+- При реструктуризации 17.12 старые проекты (включая прежние `quest_*`, `echoes_3d`, `confetti_club`, `nova_matter`, `longform_demo`, `mixed_demo`, `ui_states_demo`) удалены; 17–18.12 созданы новые Quest-проекты выше. Упоминания старых демо в документации — исторические.
 
 ## Звук и вкус
 - Навыки (`tools/.opencode/skills/` + зеркала `tools/skills/`): `video-orchestrator` → `art-direction` (+ `art-director`, `visual-critic`, `3d-artist`, `cinematographer`, `motion-designer`) → `motion-levels-1-2` (2D) или `unified-studio` + `blender-motion` (3D/смешанное/длинное). Для звука: `motion-sound-system` → `soundexpert`. Ворота: `brief.md`/`STYLE.md`/`SHOTS.md` → look-dev → `REVIEW.md` (нет оценок 1, взвешенный балл ≥ 3.5).

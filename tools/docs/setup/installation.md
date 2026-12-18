@@ -48,7 +48,7 @@ tools\node\node.exe --test tools\tests\integration.test.mjs
 
 ## Запуск проектов
 ```powershell
-# список проектов (сейчас projects/ionfold и projects/_template)
+# список проектов (ionfold, quest, quest_promo, quest_trip, quest_bookmark, _template)
 tools\node\node.exe tools\scripts\kinetica.mjs list
 
 # 30-секундный ролик NØVA CORE (Remotion + звук; мастер собирает ionfold/master.ps1)

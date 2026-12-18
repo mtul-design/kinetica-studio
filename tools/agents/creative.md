@@ -19,7 +19,7 @@
 ## 3D Designer
 - **Задачи:** геометрия (силуэт, фаски, слои), материалы (2–3 контрастных: matte/metal/glass/эмиссия/coat), среда и три плана глубины, опора/контактная тень, свет key/fill/rim/practical, камера (линза, дуга → удержание на детали), физика/частицы, процедурные сцены. Сначала look-dev (Workbench/8–16 сэмплов, 50%, 3 кадра), только потом финальный рендер.
 - **Выход:** Blender-скрипты `projects/<id>/source/blender/*.py` на `scene_base.py`, сгенерированные `.blend`, look-dev листы `previews/lookdev/*_sheet.png`, превью-кадры, записи в `REVIEW.md`.
-- **Инструменты:** `blender-motion`, `3d-artist`, `cinematographer`, `art-direction`, `visual-critic`, `engines/blender/templates/scene_base.py`, `projects/mixed_demo/source/blender/*.py`.
+- **Инструменты:** `blender-motion`, `3d-artist`, `cinematographer`, `art-direction`, `visual-critic`, `engines/blender/templates/scene_base.py`, `engines/blender/scripts/hello_cube.py`, `projects/ionfold/source/blender/model.py`.
 
 ## Общие правила
 - Все параметры — конкретными числами (кадры, px, цвета, кривые).

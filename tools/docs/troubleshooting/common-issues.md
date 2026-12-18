@@ -23,7 +23,7 @@
 
 ## QA / тесты
 - **`frame_analysis_failed`** — `python`/Pillow/NumPy недоступны; `kinetica doctor` покажет; задайте `PYTHON_PATH`.
-- **`blank_frame` на границе сцен** — контент следующей сцены появляется позже ±0.12 с от границы; сдвиньте появление раньше/уберите полную темноту/серый crossfade (см. `projects/longform_demo/Video.tsx` — clip-reveal).
+- **`blank_frame` на границе сцен** — контент следующей сцены появляется позже ±0.12 с от границы; сдвиньте появление раньше/уберите полную темноту/серый crossfade (clip-reveal вместо fade).
 - **Тест `id "smoke" does not match project directory "..."`** — имя каталога тестового проекта должно совпадать с `manifest.id`; используйте `freshFixture(name)` в тестах или переименуйте id.
 - **Integration-тест упал по таймауту** — проверьте, не запущен ли параллельно тяжёлый рендер (Blender/Remotion конкурируют за CPU); повторите после завершения.
 

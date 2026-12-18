@@ -84,7 +84,11 @@ tools\node\node.exe tools\scripts\kinetica.mjs preview ionfold --scale=50 --samp
 
 Проекты лежат в `projects/`. Сейчас там:
 
-- `projects/ionfold` — **NØVA CORE · Matter in Motion**, 30 с, 1920×1080 @60 fps, звук; `exports/NOVA.mp4`, `qa_reports/` (QA PASS). Подробности — `projects/ionfold/README.md`.
+- `projects/ionfold` — **NØVA CORE · Matter in Motion**, 30 с, 1920×1080 @60 fps, звук; `exports/NOVA.mp4` (71 МБ), `qa_reports/` (QA PASS). Подробности — `projects/ionfold/README.md`.
+- `projects/quest` — ранняя итерация ролика Quest (17.12): HTML-прототип, Python/Remotion, версии `Quest.mp4`, `Quest-motion.mp4`, `Quest-Studio-V3.mp4`.
+- `projects/quest_promo` — Remotion-промо «5 приёмов, чтобы сдвинуть зависшую задачу», 1080×1920 @30, 45,33 с, звук; `out/quest_promo.mp4` (22,9 МБ), `REVIEW.md` 4,20/5.
+- `projects/quest_trip` — **Quest · Две даты**, 1080×1920 @60, 38 с, звук; `out/Quest-Trip.mp4` (52,8 МБ), `Quest-Trip.html`, обложка, `Quest-Source.zip`.
+- `projects/quest_bookmark` — **Quest · Закладка**, 1080×1920 @60, 32 с, звук; `out/Quest-Bookmark.mp4` (79,5 МБ), `Quest-Bookmark.html`, обложка, `Quest-Source.zip`.
 - `projects/_template` — шаблон нового Remotion-проекта (используется `src/Root.tsx` и `new-project.mjs`).
 
 ### Новый Remotion-ролик любой длины

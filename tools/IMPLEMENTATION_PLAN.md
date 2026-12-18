@@ -2,6 +2,8 @@
 
 План следует приоритетам задания (сначала переиспользовать существующее, затем снять лимит 15 с, затем Blender/Remotion/FFmpeg-пайплайн, надёжность, QA, документация). Статусы: `DONE` — реализовано и проверено; `PARTIAL` — рабочая часть проверена, часть ограничена окружением; `PLANNED` — не реализовано (честно отражено в PROJECT_STATUS).
 
+> **Историческая справка (2026-12-18):** демо-проекты, упомянутые в Phase 1–5 (`longform_demo`, `mixed_demo`, `ui_states_demo`), удалены при реструктуризации 17.12. Актуальные проекты — `ionfold`, `quest`, `quest_promo`, `quest_trip`, `quest_bookmark`, `_template` (см. `PROJECT_STATUS.md` §7).
+
 ## Phase 0 — Research & Foundation — DONE
 - Инспекция существующего Remotion-окружения (package.json, remotion.config.ts, Root, скрипты, проекты, скиллы).
 - Обнаружение Blender 4.1.1 (`W:\program files\blender\blender.exe`), проверка `--version` и фонового Python.
@@ -35,7 +37,7 @@
 - Точка расширения: реализовать `MotionEngineAdapter` и зарегистрировать в `engines/index.mjs`, добавить сцены `engine: "<new>"` в MotionSpec.
 
 ## Phase 5 — Interactive Motion (Rive/Lottie) — PARTIAL
-- Rive не установлен. Сделаны: Remotion-видео состояний (`ui_states_demo`) и самостоятельный интерактивный HTML/CSS/JS state machine (`projects/ui_states_demo/interactive/index.html`).
+- Rive не установлен. Сделаны Remotion-сцены (`projects/quest_promo`, `projects/quest_trip`) и автономные HTML/CSS/JS-плееры (`projects/quest_trip/out/Quest-Trip.html`, `projects/quest_bookmark/out/Quest-Bookmark.html`).
 - Lottie/Rive-экспорт не реализованы; при установке Rive — добавить адаптер/экспорт.
 
 ## Phase 6 — Autonomous Quality — PARTIAL/DONE

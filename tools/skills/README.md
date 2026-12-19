@@ -16,11 +16,11 @@
 | `soundexpert` (аудио) | `.opencode/skills/soundexpert/`, `public/audio/SOURCES.md`, `scripts/fetch-sound.mjs` | Готово (существующий навык); в unified-пайплайне звук подмешивает FFmpeg из `manifest.audio` |
 | `motion-sound-system` (звуковая система) | `.opencode/skills/motion-sound-system/` + `skills/creative/motion-sound-system/`: sonic brief, ДНК, палитра 6–10 клеток, аудио-арка, луп, аудит когезии, `references/research.md` | **Новый (2026-12-17)**: обязательный спутник `soundexpert` для роликов со звуком; лечит «зоопарк тембров» и разрозненность |
 | `video-orchestrator` | `.opencode/skills/video-orchestrator/` (+ шаблон `templates/executor_task.md`) | **Обновлён (2026-12-19):** основной режим showrunner — главный чат-режиссёр пишет сценарий и `EXECUTOR_TASK.md`; исполнитель и свежий критик — отдельные `subagent`-сессии; длительность любая, 3D/Blender и mixed поддержаны |
-| `video-interview` | `.opencode/skills/video-interview/` + `skills/creative/video-interview/` | **Новый (2026-12-19)**: обязательное полное интервью перед каждым новым видео — 7 блоков, банк вопросов, шаблон `INTERVIEW.md`, 3 раунда по 4–6 вопросов, сводка и явное подтверждение до сценария/кода |
+| `video-interview` | `.opencode/skills/video-interview/` + `skills/creative/video-interview/` | **Новый (2026-12-19)**: обязательное полное интервью перед каждым новым видео — 7 блоков, банк вопросов, шаблон `INTERVIEW.md`, 3 раунда по 4–6 вопросов + финальный открытый вопрос о дополнительных пожеланиях, сводка и явное подтверждение до сценария/кода |
 
 ## Новые навыки (синхронизированы с `.opencode/skills/`)
 
-- `skills/creative/video-interview/` ↔ `.opencode/skills/video-interview/` — обязательное интервью до сценария: зачем оно, 7 блоков, банк вопросов с вариантами, шаблон `INTERVIEW.md`, ворота и красные флаги.
+- `skills/creative/video-interview/` ↔ `.opencode/skills/video-interview/` — обязательное интервью до сценария: зачем оно, 7 блоков, банк вопросов с вариантами, шаблон `INTERVIEW.md`, финальный открытый вопрос о пожеланиях, ворота и красные флаги.
 - `skills/studio/unified-studio/SKILL.md` ↔ `.opencode/skills/unified-studio/SKILL.md` — смешанные/3D/длинные проекты, `manifest.json`, команды `kinetica`, кэш/возобновление, QA, look-dev ворота.
 - `skills/blender/3d-motion/SKILL.md` ↔ `.opencode/skills/blender-motion/SKILL.md` — Blender 4.1 Python API, `scene_base.py` (включая `add_bevel`), материалы/свет/камера/3D-текст, look-dev, headless-рендер.
 - `skills/quality/automatic-qa/SKILL.md` — чтение QA-отчётов, пороги, Supervisor-коррекция, ограничения. (В `.opencode/skills/` не дублируется; агент может читать по этому пути.)

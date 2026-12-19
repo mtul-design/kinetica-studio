@@ -89,6 +89,7 @@
 | ID | Задача | Приоритет | Статус | Результат / доказательство |
 |---|---|---|---|---|
 | T-041 | Полное интервью с пользователем перед каждым новым видео | P0 | DONE | скилл `video-interview` (SKILL + `references/questions.md` + `templates/interview.md`) и зеркало `skills/creative/video-interview/`; правило внесено в `AGENTS.md`, `video-orchestrator` (SKILL, routing, scenario_template), `art-direction` (8 ворот) и `templates/brief.md`, `INSTALLED.md`, `skills/README.md`, `projAGENTS_MEMORY.md`, `DECISIONS.md` (ADR-019); проверено: файлы на месте, ссылки/шаблоны согласованы, `git diff --check` чист |
+| T-042 | Финальный открытый вопрос интервью о дополнительных пожеланиях | P1 | DONE | в `video-interview` (SKILL, `questions.md` 6.6, `templates/interview.md`) и зеркале: последним в `question` задаётся открытый вопрос с полем своего ответа («Нет, всё учтено» + пожелания пользователя), ответ пишется в `INTERVIEW.md`; обновлены `AGENTS.md`, `video-orchestrator`, `scenario_template.md`, `INSTALLED.md`, `skills/README.md`, `projAGENTS_MEMORY.md`; зеркала совпадают, zip пересобран |
 
 ## 2026-12-19 · Showrunner (вариант 2) — основной производственный режим
 

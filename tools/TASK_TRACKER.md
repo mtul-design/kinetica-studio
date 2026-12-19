@@ -83,3 +83,9 @@
 | T-038 | `projects/quest_trip` — Quest · Две даты | P1 | DONE | 1080×1920 @60, 38 с, звук; `out/Quest-Trip.mp4` (52,8 МБ), `Quest-Trip.html`, обложка, `Quest-Source.zip` |
 | T-039 | `projects/quest_bookmark` — Quest · Закладка | P1 | DONE | 1080×1920 @60, 32 с, звук; `out/Quest-Bookmark.mp4` (79,5 МБ), `Quest-Bookmark.html`, обложка, `Quest-Source.zip` |
 | T-040 | Документация и память синхронизированы с фактическим составом `projects/` | P1 | DONE | обновлены `projAGENTS_MEMORY.md`, `README.md`, `PROJECT_STATUS.md`, `TASK_TRACKER.md`, `CHANGELOG.md`, `TESTING_STRATEGY.md`, `REQUIREMENTS.md`, `IMPLEMENTATION_PLAN.md`, `INTEGRATIONS.md`, `docs/setup/installation.md`, `docs/engines/blender.md`, `docs/specifications/motion-spec.md`, `docs/troubleshooting/common-issues.md`, `docs/agents/roles.md`, `skills/README.md`, `agents/creative.md`, `engines/blender/README.md`, скиллы `.opencode/skills/*`; убраны ссылки на удалённые демо и расхождения в счётчиках тестов |
+
+## 2026-12-19 · Обязательное интервью перед новым видео
+
+| ID | Задача | Приоритет | Статус | Результат / доказательство |
+|---|---|---|---|---|
+| T-041 | Полное интервью с пользователем перед каждым новым видео | P0 | DONE | скилл `video-interview` (SKILL + `references/questions.md` + `templates/interview.md`) и зеркало `skills/creative/video-interview/`; правило внесено в `AGENTS.md`, `video-orchestrator` (SKILL, routing, scenario_template), `art-direction` (8 ворот) и `templates/brief.md`, `INSTALLED.md`, `skills/README.md`, `projAGENTS_MEMORY.md`, `DECISIONS.md` (ADR-019); проверено: файлы на месте, ссылки/шаблоны согласованы, `git diff --check` чист |

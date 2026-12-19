@@ -1,5 +1,16 @@
 # CHANGELOG — Kinetica Studio
 
+## [2026-12-19] — Обязательное полное интервью перед каждым новым видео
+
+### Added
+- Скилл `video-interview` (`.opencode/skills/video-interview/`, зеркало `skills/creative/video-interview/`): зачем нужно интервью, 7 обязательных блоков (смысл, зритель/площадка/формат, содержание/материалы, тон/вкус/движение, звук, производство/приёмка, итог), банк вопросов с вариантами ответов (`references/questions.md`), шаблон `INTERVIEW.md` (`templates/interview.md`), правила 3 раундов по 4–6 вопросов через `question`, режим «реши сам» → «решение агента» + подтверждение, ворота и красные флаги.
+
+### Changed
+- `tools/AGENTS.md`: интервью обязательно до `SCENARIO.md`, `new-project` и кода; без подтверждённого `INTERVIEW.md` работа не начинается; добавлено в ворота качества и в запреты.
+- `video-orchestrator` (`SKILL.md`, `references/routing.md`, `templates/scenario_template.md`): шаг 0 — материалы и полное интервью вместо «1–3 вопросов»; в сценарий добавлен раздел «0.1 Интервью»; обновлены ворота, маршрут и красные флаги; для правок полное интервью не требуется.
+- `art-direction` (оба зеркала) + `templates/brief.md`: 8-е ворота — интервью `INTERVIEW.md` перед брифом; бриф строится на подтверждённых ответах, референсах и критериях успеха.
+- `INSTALLED.md`, `skills/README.md`, `projAGENTS_MEMORY.md`, `TASK_TRACKER.md`, `PROJECT_STATUS.md`, `DECISIONS.md` (ADR-019) — скилл и правило зарегистрированы.
+
 ## [2026-12-18] — Quest-ролики и синхронизация документации с фактическим составом `projects/`
 
 ### Added — проекты Quest (локально, в `projects/`)

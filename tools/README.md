@@ -129,12 +129,12 @@ tools\node\node.exe tools\node_modules\typescript\bin\tsc --noEmit -p projects\<
 
 Технический QA ловит пустые кадры и параметры, но не вкус. В систему встроен обязательный процесс (`tools/AGENTS.md`, `tools/.opencode/skills/`):
 
-1. **До кода:** `brief.md`, `STYLE.md` (референсы с «что беру», постоянное/переменное/исключить, два контрольных кадра), `SHOTS.md` (раскадровка, что движется/что неподвижно, 2–3 варианта ключевого движения).
+1. **До кода:** интервью с пользователем по `video-interview` → `INTERVIEW.md` + подтверждённая сводка; затем `brief.md`, `STYLE.md` (референсы с «что беру», постоянное/переменное/исключить, два контрольных кадра), `SHOTS.md` (раскадровка, что движется/что неподвижно, 2–3 варианта ключевого движения).
 2. **Сначала рискованная сцена:** дешёвый look-dev, `previews/lookdev/<sceneId>_sheet.png`, просмотр через `read`. Полный рендер 3D запрещён до утверждения кадров.
 3. **Арт-ревью:** `REVIEW.md` по рубрике `visual-critic` (8 критериев с весами, шкала 1–5; нет оценок 1, взвешенный балл ≥ 3.5).
 4. **Правки:** «где → что видно → что изменить → что сохранить → как проверить».
 
-Навыки: `tools/.opencode/skills/` (и зеркала в `tools/skills/`): `video-orchestrator`, `art-direction`, `art-director`, `visual-critic`, `3d-artist`, `cinematographer`, `motion-designer`, `motion-designer`, `motion-sound-system`, `soundexpert`, `unified-studio`, `blender-motion`, `motion-levels-1-2` и др.
+Навыки: `tools/.opencode/skills/` (и зеркала в `tools/skills/`): `video-interview`, `video-orchestrator`, `art-direction`, `art-director`, `visual-critic`, `3d-artist`, `cinematographer`, `motion-designer`, `motion-designer`, `motion-sound-system`, `soundexpert`, `unified-studio`, `blender-motion`, `motion-levels-1-2` и др.
 
 ## Что реализовано
 

@@ -1,6 +1,17 @@
-# CHANGELOG — Kinetica Studio
+# CHANGELOG - Kinetica Studio
 
-## [2026-12-19] — Showrunner (вариант 2) стал основным производственным режимом
+## [2026-12-19] - quest_method: гайд «Выгрузи. Выбери. Разбей.» (редакция 2, финал)
+
+### Added
+- `projects/quest_method` (локально, не в git): вертикальный гайд-ролик про Quest — 1080×1920 @60, 30,0 с (1800 к), звук; 6 сцен на бумажном столе Ember, ритм 120 BPM: штампы мыслей → блок «Просто задача слишком большая» → «1 ВЫГРУЗИ» (лист, счётчик 0→8, скан) → «2 ВЫБЕРИ» (карточка с наездом) → «3 РАЗБЕЙ» (надрезы → полёт → 4 шага, «ПЕРВЫЙ ШАГ») → финал «Всё это можно не делать самому → Quest → Просто пользуйся Quest.». Документы: `INTERVIEW.md` (+§10 фидбек), `brief.md`, `SCENARIO.md`, `STYLE.md`, `SHOTS.md`, `CONTRACT.md`, `sonic-system.md`, `EXECUTOR_TASK.md`, `EXECUTOR_REPORT.md`, `REVIEW.md`.
+- Звук: стоковые Mixkit — трек «Better Times are Coming» (Alejandro Magana, Synthpop, 120 BPM) + 15 SFX (попы, бумага, whoosh, wood-hit, success/chime), `scripts/build-audio.mjs`, `public/audio/quest-method.wav`, `public/audio/SOURCES.md`.
+- Результаты: `out/quest_method.mp4`, `out/quest_method_cover.png` (кадр 232), `out/quest_method_storyboard.png` (20 кадров).
+
+### Verified
+- `REVIEW.md`: look-dev A2 4,30/5, полная сборка B2 4,30/5 «ПРОХОД», финальная проверка mp4 «ФИНАЛ ПРИНЯТ» (свежие критики-саб-агенты); `tsc --noEmit` и `lint-project.mjs` — 0 ошибок; QA 125 кадров; 855/856 и 1079/1080 бесшовны.
+- Финальный mp4: 8 750 302 байт, H.264 1080×1920 @60 (1800 к, 30,000 с) + AAC 48 кГц стерео; `ebur128` −14,5 LUFS, TP −1,7 dBTP; `volumedetect` mean −16,5 / max −1,8 дБ. Не проверено инструментально: звук на слух, плавность на 60 fps; LRA 1,4 LU и моно-потеря 3,9 LU — свойства трека.
+
+## [2026-12-19] - Showrunner (вариант 2) стал основным производственным режимом
 
 ### Added
 - Шаблон `tools/.opencode/skills/video-orchestrator/templates/executor_task.md` — задание саб-агенту-исполнителю (`EXECUTOR_TASK.md`): цель, что читать, этапы A (рискованная сцена/look-dev) и B (остальные сцены), ограничения, команды проверки, что нельзя трогать, формат `EXECUTOR_REPORT.md`.

@@ -31,6 +31,7 @@
 - `projects/quest_promo` — Remotion «5 приёмов, чтобы сдвинуть зависшую задачу»: 1080×1920 @30, 45,33 с (1360 кадров), звук; `out/quest_promo.mp4`; 7 сцен; `REVIEW.md` 4,20/5.
 - `projects/quest_trip` — Quest · Две даты: 1080×1920 @60, 38 с, звук; `out/Quest-Trip.mp4`, `Quest-Trip.html`, обложка и `Quest-Source.zip`.
 - `projects/quest_bookmark` — Quest · Закладка: 1080×1920 @60, 32 с, звук; `out/Quest-Bookmark.mp4`, `Quest-Bookmark.html`, обложка и `Quest-Source.zip`.
+- `projects/quest_method` — гайд «Выгрузи. Выбери. Разбей.» (редакция 2, 19.12): 1080×1920 @60, 30,0 с, звук (Mixkit 120 BPM + 15 стоковых SFX); 6 сцен, финал «Всё это можно не делать самому → Просто пользуйся Quest.»; `out/quest_method.mp4` (8,34 МБ), `out/quest_method_cover.png`, `out/quest_method_storyboard.png`; `REVIEW.md` 4,30/5 «ФИНАЛ ПРИНЯТ»; прошёл цикл интервью → showrunner (режиссёр + 2 саб-агента, 4 вызова критиков) → 2 редакции по фидбеку пользователя.
 - `projects/_template` — шаблон нового Remotion-проекта.
 - `projects/node_modules` — Junction на `tools/node_modules`.
 - При реструктуризации 17.12 старые проекты (включая прежние `quest_*`, `echoes_3d`, `confetti_club`, `nova_matter`, `longform_demo`, `mixed_demo`, `ui_states_demo`) удалены; 17–18.12 созданы новые Quest-проекты выше. Упоминания старых демо в документации — исторические.

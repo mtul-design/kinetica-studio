@@ -1,0 +1,4 @@
+interface:
+  display_name: "Песок на просвет"
+  short_description: "Создавай анимацию в стиле «Песок на просвет»"
+  default_prompt: "Примени $motion-sand к моему ролику и собери переход между двумя сценами."

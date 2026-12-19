@@ -1,5 +1,9 @@
 # Kinetica Studio
 
+**Новому агенту** — открой [маршрут работы](../AGENTS.md) и [производственные правила](AGENTS.md).
+
+После клонирования каталог и инструкции уже доступны в Git. Для автоматического обнаружения стилей агентами выполни из корня `node tools/scripts/check-agent-setup.mjs --link` (Node.js 22+). Команда создаёт недостающие локальные ссылки и проверяет их. После добавления новых стилей повтори команду. Если Node установлен в студии, вместо `node` используй `./tools/node/node.exe`.
+
 **Kinetica Studio** — автономная моушн-студия на базе Remotion, Blender и FFmpeg. Агент формулирует сценарий и MotionSpec, движки рендерят сцены независимо и возобновляемо, FFmpeg собирает финальный файл, автоматический QA проверяет технические параметры и контрольные кадры.
 
 | Движок | Зона ответственности | Статус |
@@ -21,7 +25,7 @@
 ```
 
 - `.git` и `.gitignore` в корне — служебные. Всё остальное в корне запрещено: не создавайте `cache/`, `temp/`, `node_modules/`, `public/`, `scripts/` и md-файлы на верхнем уровне.
-- В GitHub (ветка `main`, приватный репозиторий `mtul-design/kinetica-studio`) попадают **только исходники `tools/`** (+ корневой `.gitignore`). `projects/`, `tools/node/` (встроенный Node ~95 МБ), `tools/node_modules/`, `tools/cache/`, `tools/temp/` остаются локально и игнорируются.
+- В GitHub (ветка `main`, приватный репозиторий `mtul-design/kinetica-studio`) попадают исходники `tools/`, инструкции агентов, плейбук и библиотека стилей. `projects/`, `tools/node/` (встроенный Node ~95 МБ), `tools/node_modules/`, `tools/cache/`, `tools/temp/` остаются локально и игнорируются.
 - `projects/node_modules` — локальный Junction (Windows), ведущий на `tools/node_modules`: через него Remotion/TypeScript в проектах находят зависимости. Создаётся один раз: `cmd /c mklink /J projects\node_modules tools\node_modules`.
 - Внутри `tools/`:
 

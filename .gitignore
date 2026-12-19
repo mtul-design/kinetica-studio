@@ -1,6 +1,26 @@
-# Root layout: only tools/ sources are versioned; projects/ stays local.
+# Allowlist studio sources and portable agent instructions.
 /*
 !.gitignore
+!/AGENTS.md
+!/CLAUDE.md
+!/GEMINI.md
+!/README.md
+!/.github/
+/.github/*
+!/.github/copilot-instructions.md
+!/docs/
+/docs/*
+!/docs/ENERGETIC_MOTION_PROMO_PLAYBOOK.md
+!/стили/
+/стили/*
+!/стили/итоговые/
+/стили/итоговые/*
+!/стили/итоговые/motion-*/
+/стили/итоговые/motion-*/*
+!/стили/итоговые/motion-*/SKILL.md
+!/стили/итоговые/motion-*/agents/
+/стили/итоговые/motion-*/agents/*
+!/стили/итоговые/motion-*/agents/openai.yaml
 !/tools/
 !/tools/**
 

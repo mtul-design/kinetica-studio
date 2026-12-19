@@ -1,0 +1,4 @@
+interface:
+  display_name: "Журнальный разворот"
+  short_description: "Создавай анимацию в стиле «Журнальный разворот»"
+  default_prompt: "Примени $motion-editorial к моему ролику и собери переход между двумя сценами."

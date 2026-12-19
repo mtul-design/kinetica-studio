@@ -1,0 +1,4 @@
+interface:
+  display_name: "Предметный стоп-моушн"
+  short_description: "Создавай анимацию в стиле «Предметный стоп-моушн»"
+  default_prompt: "Примени $motion-object-match к моему ролику и собери переход между двумя сценами."

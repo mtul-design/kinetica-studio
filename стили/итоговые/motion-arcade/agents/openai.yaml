@@ -1,0 +1,4 @@
+interface:
+  display_name: "Игровой монтаж"
+  short_description: "Создавай анимацию в стиле «Игровой монтаж»"
+  default_prompt: "Примени $motion-arcade к моему ролику и собери переход между двумя сценами."

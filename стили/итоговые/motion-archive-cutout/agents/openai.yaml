@@ -1,0 +1,4 @@
+interface:
+  display_name: "Архивный фотоколлаж"
+  short_description: "Создавай анимацию в стиле «Архивный фотоколлаж»"
+  default_prompt: "Примени $motion-archive-cutout к моему ролику и собери переход между двумя сценами."

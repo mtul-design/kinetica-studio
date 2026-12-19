@@ -1,0 +1,4 @@
+interface:
+  display_name: "Жидкое стекло"
+  short_description: "Создавай анимацию в стиле «Жидкое стекло»"
+  default_prompt: "Примени $motion-liquid-glass к моему ролику и собери переход между двумя сценами."

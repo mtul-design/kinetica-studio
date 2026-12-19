@@ -1,0 +1,4 @@
+interface:
+  display_name: "Город-миниатюра"
+  short_description: "Создавай анимацию в стиле «Город-миниатюра»"
+  default_prompt: "Примени $motion-tilt-shift к моему ролику и собери переход между двумя сценами."

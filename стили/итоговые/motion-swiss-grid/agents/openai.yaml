@@ -1,0 +1,4 @@
+interface:
+  display_name: "Швейцарский плакат"
+  short_description: "Создавай анимацию в стиле «Швейцарский плакат»"
+  default_prompt: "Примени $motion-swiss-grid к моему ролику и собери переход между двумя сценами."

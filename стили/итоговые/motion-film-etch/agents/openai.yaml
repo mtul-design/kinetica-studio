@@ -1,0 +1,4 @@
+interface:
+  display_name: "Гравировка на плёнке"
+  short_description: "Создавай анимацию в стиле «Гравировка на плёнке»"
+  default_prompt: "Примени $motion-film-etch к моему ролику и собери переход между двумя сценами."

@@ -89,3 +89,11 @@
 | ID | Задача | Приоритет | Статус | Результат / доказательство |
 |---|---|---|---|---|
 | T-041 | Полное интервью с пользователем перед каждым новым видео | P0 | DONE | скилл `video-interview` (SKILL + `references/questions.md` + `templates/interview.md`) и зеркало `skills/creative/video-interview/`; правило внесено в `AGENTS.md`, `video-orchestrator` (SKILL, routing, scenario_template), `art-direction` (8 ворот) и `templates/brief.md`, `INSTALLED.md`, `skills/README.md`, `projAGENTS_MEMORY.md`, `DECISIONS.md` (ADR-019); проверено: файлы на месте, ссылки/шаблоны согласованы, `git diff --check` чист |
+
+## 2026-12-19 · Showrunner (вариант 2) — основной производственный режим
+
+| ID | Задача | Приоритет | Статус | Результат / доказательство |
+|---|---|---|---|---|
+| T-042 | A/B-эксперимент Quest: solo-агент (v1) против showrunner (v2) | P1 | DONE | `quest_benefit_v1` (1 чат, ~41,0 млн токенов с cache read / ~0,54 млн без кэша, ~57 мин работы, звук заменён) vs `quest_benefit_v2` (3 чата: режиссёр + исполнитель + критик, 6 вызовов subagent, ~60,4 млн токенов / ~1,67 млн без кэша, ~1 ч 34 мин; критик нашёл P1–P6, v1 3,80 → v2 4,20/5); выбор пользователя — вариант 2 |
+| T-043 | Сделать showrunner основным режимом и интегрировать | P0 | DONE | `AGENTS.md`; `video-orchestrator` SKILL (раздел showrunner, шаги 3–4, красные флаги, новый шаблон `templates/executor_task.md`); `motion-levels-1-2`; `art-direction` + зеркало; `unified-studio` + зеркало; `agents/{director,production,qa}.md`; `docs/agents/roles.md`; `skills/README.md`; `.opencode/skills/INSTALLED.md`; `projAGENTS_MEMORY.md`; `DECISIONS.md` (ADR-020); `PROJECT_STATUS.md`; `CHANGELOG.md`; `README.md`; `TASK_TRACKER.md` |
+| T-044 | Проверка документации и публикация | P0 | DONE | `git diff --check` чист; unit-тесты 12/12; коммит и push в `origin main` (см. `git log`) |

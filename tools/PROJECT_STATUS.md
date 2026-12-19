@@ -2,8 +2,8 @@
 
 **Дата:** 2026-12-19  
 **Примечание:** §1–§5 — исторические проверки 2026-12-16; приёмочные демо (`longform_demo`, `mixed_demo`, `ui_states_demo`, `echoes_3d`, `confetti_club`, `nova_matter`) удалены при реструктуризации 17.12. Актуальный состав `projects/` и статус — в §7.
-**Процесс (2026-12-19):** перед каждым новым видео обязательно полное интервью с пользователем по скиллу `video-interview` → `INTERVIEW.md` + явное подтверждение; без него не начинаются `SCENARIO.md`, `new-project` и код (`AGENTS.md`, ADR-019).
-**Репозиторий:** приватный GitHub `https://github.com/mtul-design/kinetica-studio` (ветка `main`; локально на 2026-12-18 — коммит `339c94a`, на 1 коммит впереди `origin/main`).  
+**Процесс (2026-12-19):** перед каждым новым видео обязательно полное интервью с пользователем по скиллу `video-interview` → `INTERVIEW.md` + явное подтверждение; без него не начинаются `SCENARIO.md`, `new-project` и код (`AGENTS.md`, ADR-019). Основной производственный режим — showrunner (вариант 2): главный чат-режиссёр пишет документы и `EXECUTOR_TASK.md` и не пишет код; отдельный саб-агент-исполнитель делает ролик, свежий саб-агент-критик заполняет `REVIEW.md` (`AGENTS.md`, ADR-020).
+**Репозиторий:** приватный GitHub `https://github.com/mtul-design/kinetica-studio` (ветка `main`; коммит внедрения showrunner — см. `git log -1`).
 **Система:** Kinetica Studio — Remotion 4.0.548 + Blender 4.1.1 + FFmpeg 7.1, локальный файловый пайплайн с возобновляемым рендером и автоматическим QA.
 
 ## 1. Что проверено и работает (с доказательствами)
@@ -142,3 +142,14 @@ NØVA CORE — 30 с, 1080p60, AAC. projects/ionfold/exports/NOVA.mp4. QA про
 
 - `projects/node_modules` — Junction на `tools/node_modules` (локально, не в git).
 - Старые демо (`longform_demo`, `mixed_demo`, `ui_states_demo`, `echoes_3d`, `confetti_club`, `nova_matter`) удалены 17.12; упоминания о них в §1–§6 и других документах — исторические.
+- A/B-проекты 18.12 (локально, не в git): `projects/ab_v1` и `projects/ab_v2` («Пульс», solo vs showrunner), `projects/quest_benefit_v1` и `projects/quest_benefit_v2` (Quest, 24 с, 1080×1920 @60, со звуком; v2 — 4,20/5). Пользователь выбрал вариант 2 (showrunner) основным; `quest_benefit_v2` — референс-пример цикла «режиссёр → исполнитель → критик» (3 чата, 6 вызовов `subagent`).
+
+## 2026-12-19 · Основной производственный режим — showrunner (вариант 2)
+
+| Изменение | Статус | Доказательство |
+|---|---|---|
+| A/B-эксперимент Quest: solo (v1) против showrunner (v2) | **Verified** | `quest_benefit_v1`: 1 чат, ~41,0 млн токенов (с cache read; без кэша ~0,54 млн), ~57 мин работы; `quest_benefit_v2`: 3 чата, 6 вызовов `subagent`, ~60,4 млн токенов (без кэша ~1,67 млн), ~1 ч 34 мин; оба 24 с / 1080×1920 @60 / звук; v2 — `REVIEW.md` 4,20/5 (критик нашёл P1–P6, после итерации 3,80 → 4,20); выбор пользователя — вариант 2 |
+| Showrunner закреплён как основной режим | **Verified** | `AGENTS.md` (раздел «Основной производственный режим — showrunner (вариант 2)», запреты); `video-orchestrator` SKILL (раздел showrunner, шаги 3–4, красные флаги, `templates/executor_task.md`); `motion-levels-1-2`; `art-direction` + зеркало; `unified-studio` + зеркало; `agents/{director,production,qa}.md`; `docs/agents/roles.md`; `skills/README.md`; `.opencode/skills/INSTALLED.md`; `DECISIONS.md` ADR-020; `projAGENTS_MEMORY.md`; `README.md`; `PROJECT_STATUS.md`; `TASK_TRACKER.md` (T-042…T-044); `CHANGELOG.md` |
+| Обязательное интервью `video-interview` сохранено | **Verified** | `AGENTS.md` шаг 2 и запреты; `video-orchestrator` шаг 0 и ворота; интервью проводится режиссёром до сценария/кода |
+| Субагенты не порождают субагентов; fallback явный | **Verified** | в эксперименте у дочерней сессии инструмент `subagent` отсутствовал (fallback команды №2 зафиксирован в отчёте); правило внесено в `AGENTS.md`, `video-orchestrator`, `agents/director.md`, `docs/agents/roles.md`; основной режим требует главный чат верхнего уровня |
+| Документы согласованы | **Verified** | `git diff --check` чист; unit-тесты 12/12; коммит и push в `origin main` |

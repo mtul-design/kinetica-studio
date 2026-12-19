@@ -136,6 +136,8 @@ tools\node\node.exe tools\node_modules\typescript\bin\tsc --noEmit -p projects\<
 
 Навыки: `tools/.opencode/skills/` (и зеркала в `tools/skills/`): `video-interview`, `video-orchestrator`, `art-direction`, `art-director`, `visual-critic`, `3d-artist`, `cinematographer`, `motion-designer`, `motion-designer`, `motion-sound-system`, `soundexpert`, `unified-studio`, `blender-motion`, `motion-levels-1-2` и др.
 
+**Основной режим — showrunner (вариант 2, с 2026-12-19):** главный чат-режиссёр проводит интервью, пишет документы и `EXECUTOR_TASK.md` (шаблон `tools/.opencode/skills/video-orchestrator/templates/executor_task.md`), **не пишет код сцен/звук**; отдельный саб-агент-исполнитель (`subagent`) делает код/звук/look-dev/рендер; отдельный свежий саб-агент-критик (`visual-critic`) заполняет `REVIEW.md`; правки ≤ 2 итераций; полный рендер — после `REVIEW.md` без оценок 1 и ≥ 3.5. Субагенты не порождают субагентов — режиссёр запускается главным чатом; при недоступности `subagent` — явный fallback. Решение — ADR-020.
+
 ## Что реализовано
 
 - **Единый CLI** `tools/scripts/kinetica.mjs`: `doctor`, `plan`, `render`, `status`, `qa`, `preview`, `asset`, `engines`, `list`.

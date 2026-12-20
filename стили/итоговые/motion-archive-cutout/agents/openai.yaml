@@ -1,4 +1,4 @@
 interface:
-  display_name: "Архивный фотоколлаж"
-  short_description: "Создавай анимацию в стиле «Архивный фотоколлаж»"
-  default_prompt: "Примени $motion-archive-cutout к моему ролику и собери переход между двумя сценами."
+  display_name: "Paper cutout · рваный фотоколлаж"
+  short_description: "Собирай фотоколлаж с ксероксом и многоплановой камерой"
+  default_prompt: "Примени $motion-archive-cutout к моей сцене. Подбери материалы и покажи переход от общего плана к буквам крупным планом."

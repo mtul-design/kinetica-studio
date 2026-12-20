@@ -115,6 +115,14 @@ node --test tools/tests/integration.test.mjs
 
 При добавлении стиля создай `стили/итоговые/<motion-id>/SKILL.md`, сверь поле `name` с именем папки, добавь ссылку в [каталог](../AGENTS.md) и обнови обзор в корневом README. Затем повтори `node tools/scripts/check-agent-setup.mjs --link`. В Git сохраняй оригиналы, локальные ссылки создаются на каждой машине.
 
+## Локальные библиотеки by hall
+
+Источник обоих архивов — Telegram-канал [Кирилл Холл](https://t.me/hall2me), [публикация № 284](https://t.me/hall2me/284). Перед выбором файла проверь [условия использования](docs/hall-assets.md). Папка `MUSIC/vibing/` исключена из заявления автора о музыке «без АП».
+
+От корня репозитория доступны `SOUND PACK by hall/MUSIC/`, `SOUND PACK by hall/SFX/` и `ШРИФТЫ by hall/КАТАЛОГ.md`, если наборы перенесены на рабочую машину. [Правила подбора](../AGENTS.md#локальные-звуки-и-шрифты-by-hall). В Remotion используй относительные пути от `public/` через `staticFile()`. Загружай нужные начертания до рендера первого кадра. Файл MP4 в категории click содержит видео, для звуковой дорожки извлеки его аудио отдельно.
+
+Отдельно от Git переносится локальная копия [lemo-opuscar](../AGENTS.md#дополнительная-библиотека-lemo-opuscar) — 99 стилей в `стили/lemo-opuscar/`.
+
 ## Справочники
 
 [Архитектура](ARCHITECTURE.md) · [Роли агентов](docs/agents/roles.md) · [Приёмы движения](docs/agents/motion-recipes.md) · [Blender](docs/engines/blender.md) · [FFmpeg](docs/engines/ffmpeg.md) · [Устранение ошибок](docs/troubleshooting/common-issues.md) · [Проектные решения](DECISIONS.md) · [История изменений](CHANGELOG.md)

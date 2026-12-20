@@ -21,6 +21,8 @@
 !/стили/итоговые/motion-*/agents/
 /стили/итоговые/motion-*/agents/*
 !/стили/итоговые/motion-*/agents/openai.yaml
+!/стили/итоговые/motion-archive-cutout/references/
+!/стили/итоговые/motion-archive-cutout/scripts/
 !/tools/
 !/tools/**
 
